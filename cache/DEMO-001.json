@@ -1,0 +1,222 @@
+{
+ "claim_id": "DEMO-001",
+ "title": "Supplement adds two OEM headlamps above benchmark",
+ "vehicle": "2021 Toyota Corolla LE (fleet unit #F-118, VIN 5YFBXRAE1LF433218 - fake)",
+ "risk_score": 35,
+ "level": "MEDIUM",
+ "flags": [
+  {
+   "rule": "price_above_benchmark",
+   "severity": 15,
+   "item": "RT headlamp assy - replace (OEM, S01)",
+   "amount": 426.8800000000001,
+   "evidence": "RT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
+   "bench_key": "headlight",
+   "sources": [
+    {
+     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
+     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
+     "as_of": "undated page; verified live 2026-12-03",
+     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
+     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
+    },
+    {
+     "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
+     "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
+     "as_of": "page updated 2024-11-28",
+     "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old",
+     "short": "CarParts.com, updated 11/2024"
+    }
+   ]
+  },
+  {
+   "rule": "price_above_benchmark",
+   "severity": 15,
+   "item": "LT headlamp assy - replace (OEM, S01)",
+   "amount": 426.8800000000001,
+   "evidence": "LT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
+   "bench_key": "headlight",
+   "sources": [
+    {
+     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
+     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
+     "as_of": "undated page; verified live 2026-12-03",
+     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
+     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
+    },
+    {
+     "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
+     "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
+     "as_of": "page updated 2024-11-28",
+     "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old",
+     "short": "CarParts.com, updated 11/2024"
+    }
+   ]
+  }
+ ],
+ "amount_in_question": 853.76,
+ "estimate_total": 6062.55,
+ "loss_of_use_total": 0,
+ "summary": "Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+ "action": "Refer to human adjuster review.",
+ "audio_url": "/static/audio/DEMO-001-8da316de.mp3",
+ "modes": {
+  "extraction": "fallback: structured fixture",
+  "benchmarks": "fallback: cached benchmark URLs",
+  "voice": "live ElevenLabs"
+ },
+ "extract_model": "fixture-parser (fallback)",
+ "run_mode": "cached",
+ "generated_at": "2026-12-03 18:22:19 EST",
+ "determinism": {
+  "deterministic": true,
+  "input_sha256": "f0248e757b2157da",
+  "result_sha256": "a0151f52089e4f63",
+  "note": "Same claim packet in -> same flags and risk score out. Rules and scoring are plain Python: no LLM, no randomness, no clock. Trace IDs and timestamps change per run; the result hash does not."
+ },
+ "provenance": {
+  "claim_data": "ANONYMIZED REAL FLEET CLAIMS: estimate lines, labor hours, rental days, daily rates and loss-of-use amounts come from real Rothschild Rentals claim files. Names, VINs, plates, claim/policy numbers, addresses and phones were replaced with fakes; carriers shown as Carrier A-D.",
+  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes.",
+  "sources_used": [
+   {
+    "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
+    "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
+    "as_of": "undated page; verified live 2026-12-03",
+    "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"
+   },
+   {
+    "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
+    "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
+    "as_of": "page updated 2024-11-28",
+    "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old"
+   }
+  ]
+ },
+ "prism": {
+  "status": "not sent (set PRISM_KEY + PRISM_PROJECT_ID)",
+  "payload": {
+   "trace": {
+    "trace_id": "audit-DEMO-001-c72c15cc",
+    "project_id": "<PRISM_PROJECT_ID>",
+    "model": "fixture-parser (fallback)",
+    "agent_id": "rental-claim-auditor",
+    "agent_name": "Rental Damage Claim Auditor",
+    "session_id": "demo-DEMO-001",
+    "input_messages": [
+     {
+      "role": "user",
+      "content": "CLAIM DEMO-001. Vehicle: 2021 Toyota Corolla LE, fleet unit F-118 (anonymized). Carrier B. Point of impact: front. Days to repair (appraiser): 5. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: front impact, cover and absorber damaged; front grille: upper/lower grille and emblem broken; front distance sensor: radar sensor damaged; front bumper reinforcement: impact bar bent; right front fender: liner torn; right headlight: headlamp damaged; left headlight: headlamp damaged; radiator support: tie bar and right side support bent; ac condenser: condenser damaged; hood latch and horn: latch and horn damaged. ESTIMATE (labor $55/hr): Front bumper cover - replace (OEM) + overhaul $192.86 + 3.2 hr; Front bumper - refinish incl. clear coat + 4.2 hr; Front bumper retainers + upper absorber $84.59 + 0.1 hr; Upper grille + lower grille + emblem (S01) $491.90; Front distance sensor - replace + aim (S01) $595.02 + 1.9 hr; Front impact bar (ALU) - replace (S01) $218.29 + 0.4 hr; RT fender liner - replace $98.78 + 0.4 hr; RT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Aim headlamps (S01) + 0.5 hr; LT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Upper tie bar + RT side support - replace + refinish (S01) $275.59 + 3 hr; A/C condenser - replace + evacuate/recharge + refrigerant (S01) $436.99 + 2.4 hr; Hood latch + high-note horn - replace (S01) $146.27; Pre- and post-repair scans + 2 hr; Flex additive + add'l color tint $5.00 + 0.5 hr; Paint supplies (5.3 paint hr x $35) $185.50. LOSS OF USE: none claimed on this file. Estimate total $6,600.60 incl. 8.875% tax."
+     }
+    ],
+    "output_message": "Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+    "latency_ms": 0,
+    "metadata": {
+     "claim_id": "DEMO-001",
+     "risk_score": 35,
+     "flags": 2,
+     "decision": "REFER_TO_HUMAN",
+     "mode": "cached",
+     "deterministic": true,
+     "input_sha256": "f0248e757b2157da",
+     "result_sha256": "a0151f52089e4f63"
+    }
+   },
+   "spans": {
+    "trace_id": "audit-DEMO-001-c72c15cc",
+    "project_id": "<PRISM_PROJECT_ID>",
+    "session_id": "demo-DEMO-001",
+    "spans": [
+     {
+      "span_id": "272f912d87eb4c18",
+      "name": "llm_extract",
+      "span_type": "llm",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "CLAIM DEMO-001. Vehicle: 2021 Toyota Corolla LE, fleet unit F-118 (anonymized). Carrier B. Point of impact: front. Days to repair (appraiser): 5. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: front impact, cover and absorber damaged; front grille: upper/lower grille and emblem broken; front distance sensor: radar sensor damaged; front bumper reinforcement: impact bar bent; right front fender: liner torn; right headlight: headlamp damaged; left headlight: headlamp damaged; radiator support: tie bar and right side support bent; ac condenser: condenser damaged; hood latch and horn: latch and horn damaged. ESTIMATE (labor $55/hr): Front bumper cover - replace (OEM) + overhaul $192.86 + 3.2 hr; Front bumper - refinish incl. clear coat + 4.2 hr; Front bumper retainers + upper absorber $84.59 + 0.1 hr; Upper grille + lower grille + emblem (S01) $491.90; Front distance sensor - replace + aim (S01) $595.02 + 1.9 hr; Front impact bar (ALU) - replace (S01) $218.29 + 0.4 hr; RT fender liner - replace $98.78 + 0.4 hr; RT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Aim headlamps (S01) + 0.5 hr; LT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Upper tie bar + RT side support - replace + refinish (S01) $275.59 + 3 hr; A/C condenser - replace + evacuate/recharge + refrigerant (S01) $436.99 + 2.4 hr; Hood latch + high-note horn - replace (S01) $146.27; Pre- and post-repair scans + 2 hr; Flex additive + add'l color tint $5.00 + 0.5 hr; Paint supplies (5.3 paint hr x $35) $185.50. LOSS OF USE: none claimed on this file. Estimate total $6,600.60 incl. 8.875% tax.",
+      "output_text": "{\"vehicle\": \"2021 Toyota Corolla LE (fleet unit #F-118, VIN 5YFBXRAE1LF433218 - fake)\", \"pickup_inspection\": [], \"return_inspection\": [{\"area\": \"front bumper\", \"note\": \"front impact, cover and absorber damaged\"}, {\"area\": \"front grille\", \"note\": \"upper/lower grille and emblem broken\"}, {\"area\": \"front distance sensor\", \"note\": \"radar sensor damaged\"}, {\"area\": \"front bumper reinforcement\", \"note\": \"impact bar bent\"}, {\"area\": \"right front fender\", \"note\": \"liner torn\"}, {\"area\": \"right headlight\", \"note\": \"headlamp damaged\"}, {\"area\": \"left headlight\", \"note\": \"headlamp damaged\"}, {\"area\": \"radiator support\", \"note\": \"tie bar and right side support bent\"}, {\"area\": \"ac condenser\", \"note\": \"condenser damaged\"}, {\"area\": \"hood latch and horn\", \"note\": \"latch and horn damaged\"}], \"estimate\": {\"shop\": \"Independent appraiser A (CCC-format estimate + Supplement 1)\", \"labor_rate\": 55, \"line_items\": [{\"desc\": \"Front bumper cover - replace (OEM) + overhaul\", \"area\": \"front bumper\", \"part_key\": \"bumper_cover\", \"part_price\": 192.86, \"labor_hours\": 3.2}, {\"desc\": \"Front bumper - refinish incl. clear coat\", \"area\": \"front bumper\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 4.2}, {\"desc\": \"Front bumper retainers + upper absorber\", \"area\": \"front bumper\", \"part_key\": \"other\", \"part_price\": 84.59, \"labor_hours\": 0.1}, {\"desc\": \"Upper grille + lower grille + emblem (S01)\", \"area\": \"front grille\", \"part_key\": \"other\", \"part_price\": 491.9, \"labor_hours\": 0}, {\"desc\": \"Front distance sensor - replace + aim (S01)\", \"area\": \"front distance sensor\", \"part_key\": \"other\", \"part_price\": 595.02, \"labor_hours\": 1.9}, {\"desc\": \"Front impact bar (ALU) - replace (S01)\", \"area\": \"front bumper reinforcement\", \"part_key\": \"other\", \"part_price\": 218.29, \"labor_hours\": 0.4}, {\"desc\": \"RT fender liner - replace\", \"area\": \"right front fender\", \"part_key\": \"other\", \"part_price\": 98.78, \"labor_hours\": 0.4}, {\"desc\": \"RT headlamp assy - replace (OEM, S01)\", \"area\": \"right headlight\", \"part_key\": \"headlight\", \"part_price\": 1126.88, \"labor_hours\": 0.5}, {\"desc\": \"Aim headlamps (S01)\", \"area\": \"right headlight\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.5}, {\"desc\": \"LT headlamp assy - replace (OEM, S01)\", \"area\": \"left headlight\", \"part_key\": \"headlight\", \"part_price\": 1126.88, \"labor_hours\": 0.5}, {\"desc\": \"Upper tie bar + RT side support - replace + refinish (S01)\", \"area\": \"radiator support\", \"part_key\": \"other\", \"part_price\": 275.59, \"labor_hours\": 3.0}, {\"desc\": \"A/C condenser - replace + evacuate/recharge + refrigerant (S01)\", \"area\": \"ac condenser\", \"part_key\": \"other\", \"part_price\": 436.99, \"labor_hours\": 2.4}, {\"desc\": \"Hood latch + high-note horn - replace (S01)\", \"area\": \"hood latch and horn\", \"part_key\": \"other\", \"part_price\": 146.27, \"labor_hours\": 0}, {\"desc\": \"Pre- and post-repair scans\", \"area\": \"general\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 2.0}, {\"desc\": \"Flex additive + add'l color tint\", \"area\": \"general\", \"part_key\": \"materials\", \"part_price\": 5.0, \"labor_hours\": 0.5}, {\"desc\": \"Paint supplies (5.3 paint hr x $35)\", \"area\": \"general\", \"part_key\": \"materials\", \"part_price\": 185.5, \"labor_hours\": 0}]}, \"loss_of_use\": {\"days_claimed\": 0, \"daily_rate\": 0}}",
+      "status": "ok",
+      "model": "fixture-parser (fallback)"
+     },
+     {
+      "span_id": "2d78cd7127d3487b",
+      "name": "rule:pre_existing_damage",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"pickup_areas\": []}",
+      "output_text": "no match",
+      "status": "ok"
+     },
+     {
+      "span_id": "f55ca41231ec4cc5",
+      "name": "rule:padding",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"line_items\": 16, \"labor_rate\": 55}",
+      "output_text": "[{\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"RT headlamp assy - replace (OEM, S01)\", \"amount\": 426.8800000000001, \"evidence\": \"RT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"headlight\"}, {\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"LT headlamp assy - replace (OEM, S01)\", \"amount\": 426.8800000000001, \"evidence\": \"LT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"headlight\"}]",
+      "status": "ok"
+     },
+     {
+      "span_id": "9110908e20d2461c",
+      "name": "benchmark_lookup:headlight",
+      "span_type": "tool",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "2021 Toyota Corolla LE (fleet unit #F-118, VIN 5YFBXRAE1LF433218 - fake) RT headlamp assy - replace (OEM, S01) replacement part price OEM",
+      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}, {\"title\": \"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)\", \"url\": \"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/\", \"as_of\": \"page updated 2024-11-28\", \"kind\": \"AFTERMARKET parts floor, not an OEM price; 2 years old\", \"short\": \"CarParts.com, updated 11/2024\"}]",
+      "status": "ok"
+     },
+     {
+      "span_id": "907721f39da548fa",
+      "name": "benchmark_lookup:headlight",
+      "span_type": "tool",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "2021 Toyota Corolla LE (fleet unit #F-118, VIN 5YFBXRAE1LF433218 - fake) LT headlamp assy - replace (OEM, S01) replacement part price OEM",
+      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}, {\"title\": \"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)\", \"url\": \"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/\", \"as_of\": \"page updated 2024-11-28\", \"kind\": \"AFTERMARKET parts floor, not an OEM price; 2 years old\", \"short\": \"CarParts.com, updated 11/2024\"}]",
+      "status": "ok"
+     },
+     {
+      "span_id": "42be0ebd56b04045",
+      "name": "rule:loss_of_use",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"labor_hours\": 19.6, \"repair_days\": 4.9, \"allowed_days\": 10, \"claimed_days\": 0}",
+      "output_text": "within formula",
+      "status": "ok"
+     },
+     {
+      "span_id": "a3ac0ac0a1164cbe",
+      "name": "decision",
+      "span_type": "decision",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"flags\": 2, \"score\": 35}",
+      "output_text": "{\"risk_score\": 35, \"level\": \"MEDIUM\", \"action\": \"REFER_TO_HUMAN_ADJUSTER\", \"auto_deny\": false}",
+      "status": "ok"
+     },
+     {
+      "span_id": "be2afd6b0953467a",
+      "name": "elevenlabs_tts",
+      "span_type": "tool",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+      "output_text": "/static/audio/DEMO-001-8da316de.mp3",
+      "status": "ok"
+     }
+    ]
+   }
+  }
+ }
+}

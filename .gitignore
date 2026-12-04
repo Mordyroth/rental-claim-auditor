@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.env
+*.bak*
+*.log
+PITCH.md
+data_synthetic_backup/
+prism_traces/

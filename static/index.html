@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rental Damage Claim Auditor</title>
+<style>
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{padding:16px;background:#111827;border-bottom:1px solid #1f2937}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#94a3b8;font-size:13px}
+main{padding:14px;max-width:760px;margin:auto}select,button{font-size:16px;padding:12px;border-radius:10px;border:0;width:100%;margin:6px 0}
+select{background:#1e293b;color:#e2e8f0}button{background:#22c55e;color:#04210f;font-weight:700}button.alt{background:#334155;color:#e2e8f0}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin:12px 0}
+.score{font-size:44px;font-weight:800}.HIGH{color:#f87171}.MEDIUM{color:#fbbf24}.LOW{color:#4ade80}
+.flag{border-left:4px solid #f87171;padding:8px 10px;margin:10px 0;background:#1e1b2e;border-radius:6px}.flag b{color:#fca5a5}
+a{color:#93c5fd;word-break:break-word}.muted{color:#94a3b8;font-size:13px}.action{background:#7c2d12;color:#fed7aa;padding:10px;border-radius:8px;font-weight:700;text-align:center}
+.span{font-family:ui-monospace,Menlo,monospace;font-size:12px;border-left:2px solid #475569;padding:4px 8px;margin:6px 0}
+.span .t{color:#a5b4fc;font-weight:700}pre{white-space:pre-wrap;font-size:11px;color:#cbd5e1;max-height:220px;overflow:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#1e293b;font-size:12px;margin:2px}
+details summary{cursor:pointer;color:#93c5fd}
+</style></head><body>
+<header><h1>Rental Damage Claim Auditor</h1><p>Payment accuracy for carriers: length of rental vs documented repair cycle time, pre-existing damage and padded estimate lines, caught before payment. SIU-ready evidence packet, not more alerts. Never auto-deny; grounded with a trace.</p></header>
+<main>
+<select id="claim"></select>
+<details class="card"><summary>Claim packet (anonymized real fleet claim)</summary><pre id="packet"></pre></details>
+<button onclick="run(0)">Audit (cached, instant)</button>
+<button class="alt" onclick="run(1)">Live run (calls APIs now)</button>
+<div id="out"></div>
+</main>
+<script>
+let CL=[];
+fetch('/api/claims').then(r=>r.json()).then(c=>{CL=c;const s=document.getElementById('claim');
+ c.forEach(x=>{const o=document.createElement('option');o.value=x.claim_id;o.textContent=x.claim_id+' - '+x.title;s.appendChild(o)});
+ s.onchange=showPacket;showPacket();});
+function showPacket(){const id=document.getElementById('claim').value;const c=CL.find(x=>x.claim_id==id);document.getElementById('packet').textContent=c?c.raw_packet:''}
+const esc=s=>String(s??'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const money=n=>'$'+Math.round(n).toLocaleString();
+async function run(live){
+ const id=document.getElementById('claim').value;const out=document.getElementById('out');
+ out.innerHTML='<div class="card">Auditing '+id+(live?' live...':'...')+'</div>';
+ const r=await (await fetch('/api/audit/'+id+'?live='+live)).json();
+ let h=`<div class="card"><div class="muted">${esc(r.vehicle)}</div><div class="score ${r.level}">${r.risk_score}<span style="font-size:18px">/100 ${r.level}</span></div>
+ <div>${r.flags.length} flag(s) &middot; ${money(r.amount_in_question)} in question of ${money(r.estimate_total+r.loss_of_use_total)} claimed</div>
+ <div class="muted">Mode: ${esc(r.run_mode)} &middot; extraction: ${esc(r.modes.extraction)} &middot; benchmarks: ${esc(r.modes.benchmarks)} &middot; voice: ${esc(r.modes.voice)}</div></div>`;
+ h+=`<div class="card"><b>Adjuster summary</b><p>${esc(r.summary)}</p>`+
+   (r.audio_url?`<audio controls src="${r.audio_url}" style="width:100%"></audio><div class="muted">Voice: ElevenLabs</div>`:
+   `<button class="alt" onclick="speak()">Play summary (browser voice)</button>`)+`</div>`;
+ window._sum=r.summary;
+ r.flags.forEach(f=>{h+=`<div class="flag"><b>${esc(f.rule.replace(/_/g,' '))}</b> &middot; +${f.severity} &middot; ${money(f.amount||0)}<div>${esc(f.evidence)}</div>
+  <div class="muted">Sources: ${(f.sources||[]).map(s=>(s.url?`<a href="${s.url}" target="_blank">${esc(s.title)}</a>`:esc(s.title))+(s.as_of?` <span class="pill">as of ${esc(s.as_of)}</span>`:'')).join(' &middot; ')}</div></div>`});
+ if(r.provenance){h+=`<div class="card"><b>Data provenance</b> <span class="pill" style="background:#1e3a8a">anonymized real claims</span><div class="muted">${esc(r.provenance.claim_data)}<br>${esc(r.provenance.benchmarks)}</div>`+(r.provenance.sources_used||[]).map(s=>`<div class="muted">&bull; <a href="${s.url}" target="_blank">${esc(s.title)}</a> &mdash; as of ${esc(s.as_of)}; ${esc(s.kind)}</div>`).join('')+`</div>`;}
+ if(r.determinism){h+=`<div class="card"><span class="pill" style="background:#14532d">deterministic</span> <b>Same input, same answer.</b> <span class="muted">input ${esc(r.determinism.input_sha256)} &rarr; result ${esc(r.determinism.result_sha256)}. Rules and scoring are plain code: no LLM, no randomness, no clock. Trace IDs and timestamps change per run; this result hash does not. Extraction and benchmark search are cached tonight.</span></div>`;}
+ h+=`<div class="action">${esc(r.action)}</div>`;
+ h+=`<div class="card"><b>PRISM trace</b> <span class="pill">${esc(r.prism.status)}</span><div class="muted">trace_id ${esc(r.prism.payload.trace.trace_id)}</div>`;
+ r.prism.payload.spans.spans.forEach((s,i)=>{h+=`<div class="span"><span class="t">${i+1}. ${esc(s.name)}</span> <span class="pill">${esc(s.span_type)}</span> <span class="pill">${s.duration_ms} ms</span>${s.model?` <span class="pill">${esc(s.model)}</span>`:''}
+  <details><summary>in / out</summary><pre>IN: ${esc(s.input_text)}\n\nOUT: ${esc(s.output_text)}</pre></details></div>`});
+ h+=`<details><summary>Raw PRISM JSON</summary><pre>${esc(JSON.stringify(r.prism.payload,null,1))}</pre></details></div>`;
+ out.innerHTML=h;
+}
+function speak(){const u=new SpeechSynthesisUtterance(window._sum||'');speechSynthesis.cancel();speechSynthesis.speak(u)}
+</script></body></html>

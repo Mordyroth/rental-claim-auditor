@@ -1,0 +1,852 @@
+[
+  {
+    "claim_id": "DEMO-001",
+    "title": "Supplement adds two OEM headlamps above benchmark",
+    "pattern": "estimate lines over benchmark (anonymized real fleet claim)",
+    "vehicle": "2021 Toyota Corolla LE (fleet unit #F-118, VIN 5YFBXRAE1LF433218 - fake)",
+    "renter": "Renter A (anonymized)",
+    "carrier": "Carrier B",
+    "rental_daily_rate": 0,
+    "pickup_inspection": [],
+    "return_inspection": [
+      {
+        "area": "front bumper",
+        "note": "front impact, cover and absorber damaged"
+      },
+      {
+        "area": "front grille",
+        "note": "upper/lower grille and emblem broken"
+      },
+      {
+        "area": "front distance sensor",
+        "note": "radar sensor damaged"
+      },
+      {
+        "area": "front bumper reinforcement",
+        "note": "impact bar bent"
+      },
+      {
+        "area": "right front fender",
+        "note": "liner torn"
+      },
+      {
+        "area": "right headlight",
+        "note": "headlamp damaged"
+      },
+      {
+        "area": "left headlight",
+        "note": "headlamp damaged"
+      },
+      {
+        "area": "radiator support",
+        "note": "tie bar and right side support bent"
+      },
+      {
+        "area": "ac condenser",
+        "note": "condenser damaged"
+      },
+      {
+        "area": "hood latch and horn",
+        "note": "latch and horn damaged"
+      }
+    ],
+    "estimate": {
+      "shop": "Independent appraiser A (CCC-format estimate + Supplement 1)",
+      "labor_rate": 55,
+      "line_items": [
+        {
+          "desc": "Front bumper cover - replace (OEM) + overhaul",
+          "area": "front bumper",
+          "part_key": "bumper_cover",
+          "part_price": 192.86,
+          "labor_hours": 3.2
+        },
+        {
+          "desc": "Front bumper - refinish incl. clear coat",
+          "area": "front bumper",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 4.2
+        },
+        {
+          "desc": "Front bumper retainers + upper absorber",
+          "area": "front bumper",
+          "part_key": "other",
+          "part_price": 84.59,
+          "labor_hours": 0.1
+        },
+        {
+          "desc": "Upper grille + lower grille + emblem (S01)",
+          "area": "front grille",
+          "part_key": "other",
+          "part_price": 491.9,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Front distance sensor - replace + aim (S01)",
+          "area": "front distance sensor",
+          "part_key": "other",
+          "part_price": 595.02,
+          "labor_hours": 1.9
+        },
+        {
+          "desc": "Front impact bar (ALU) - replace (S01)",
+          "area": "front bumper reinforcement",
+          "part_key": "other",
+          "part_price": 218.29,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "RT fender liner - replace",
+          "area": "right front fender",
+          "part_key": "other",
+          "part_price": 98.78,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "RT headlamp assy - replace (OEM, S01)",
+          "area": "right headlight",
+          "part_key": "headlight",
+          "part_price": 1126.88,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "Aim headlamps (S01)",
+          "area": "right headlight",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "LT headlamp assy - replace (OEM, S01)",
+          "area": "left headlight",
+          "part_key": "headlight",
+          "part_price": 1126.88,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "Upper tie bar + RT side support - replace + refinish (S01)",
+          "area": "radiator support",
+          "part_key": "other",
+          "part_price": 275.59,
+          "labor_hours": 3.0
+        },
+        {
+          "desc": "A/C condenser - replace + evacuate/recharge + refrigerant (S01)",
+          "area": "ac condenser",
+          "part_key": "other",
+          "part_price": 436.99,
+          "labor_hours": 2.4
+        },
+        {
+          "desc": "Hood latch + high-note horn - replace (S01)",
+          "area": "hood latch and horn",
+          "part_key": "other",
+          "part_price": 146.27,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Pre- and post-repair scans",
+          "area": "general",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 2.0
+        },
+        {
+          "desc": "Flex additive + add'l color tint",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 5.0,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "Paint supplies (5.3 paint hr x $35)",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 185.5,
+          "labor_hours": 0
+        }
+      ]
+    },
+    "loss_of_use": {
+      "days_claimed": 0,
+      "daily_rate": 0
+    },
+    "real_outcome": "Carrier negotiated the repair bill down by $1,100.60 and paid $5,500.00 of $6,600.60 (incl. tax).",
+    "source_note": "Anonymized real fleet claim; estimate figures transcribed from the shop estimate/supplement.",
+    "raw_packet": "CLAIM DEMO-001. Vehicle: 2021 Toyota Corolla LE, fleet unit F-118 (anonymized). Carrier B. Point of impact: front. Days to repair (appraiser): 5. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: front impact, cover and absorber damaged; front grille: upper/lower grille and emblem broken; front distance sensor: radar sensor damaged; front bumper reinforcement: impact bar bent; right front fender: liner torn; right headlight: headlamp damaged; left headlight: headlamp damaged; radiator support: tie bar and right side support bent; ac condenser: condenser damaged; hood latch and horn: latch and horn damaged. ESTIMATE (labor $55/hr): Front bumper cover - replace (OEM) + overhaul $192.86 + 3.2 hr; Front bumper - refinish incl. clear coat + 4.2 hr; Front bumper retainers + upper absorber $84.59 + 0.1 hr; Upper grille + lower grille + emblem (S01) $491.90; Front distance sensor - replace + aim (S01) $595.02 + 1.9 hr; Front impact bar (ALU) - replace (S01) $218.29 + 0.4 hr; RT fender liner - replace $98.78 + 0.4 hr; RT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Aim headlamps (S01) + 0.5 hr; LT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Upper tie bar + RT side support - replace + refinish (S01) $275.59 + 3 hr; A/C condenser - replace + evacuate/recharge + refrigerant (S01) $436.99 + 2.4 hr; Hood latch + high-note horn - replace (S01) $146.27; Pre- and post-repair scans + 2 hr; Flex additive + add'l color tint $5.00 + 0.5 hr; Paint supplies (5.3 paint hr x $35) $185.50. LOSS OF USE: none claimed on this file. Estimate total $6,600.60 incl. 8.875% tax."
+  },
+  {
+    "claim_id": "DEMO-002",
+    "title": "Loss-of-use days outrun the repair hours",
+    "pattern": "rental days exceed documented repair time (anonymized real fleet claim)",
+    "vehicle": "2020 Chrysler Voyager LXI (fleet unit #V-204, VIN 2C4RC1AG1PA013389 - fake)",
+    "renter": "Renter B (anonymized)",
+    "carrier": "Carrier A",
+    "rental_daily_rate": 73.95,
+    "pickup_inspection": [],
+    "return_inspection": [
+      {
+        "area": "front bumper",
+        "note": "cover damaged at left side, bracket broken"
+      },
+      {
+        "area": "headlights",
+        "note": "R&I and aim only"
+      },
+      {
+        "area": "hood",
+        "note": "blend only"
+      },
+      {
+        "area": "left front fender",
+        "note": "fender damaged, replace"
+      },
+      {
+        "area": "left front door",
+        "note": "outer panel and weatherstrip damaged"
+      }
+    ],
+    "estimate": {
+      "shop": "Independent appraiser A (CCC-format estimate)",
+      "labor_rate": 55,
+      "line_items": [
+        {
+          "desc": "Front bumper cover - repair",
+          "area": "front bumper",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 1.5
+        },
+        {
+          "desc": "Front bumper assy - overhaul",
+          "area": "front bumper",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 3.9
+        },
+        {
+          "desc": "Front bumper - refinish incl. clear coat",
+          "area": "front bumper",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 4.6
+        },
+        {
+          "desc": "LT side bracket - replace",
+          "area": "front bumper",
+          "part_key": "other",
+          "part_price": 7.55,
+          "labor_hours": 0
+        },
+        {
+          "desc": "License bracket - R&I",
+          "area": "front bumper",
+          "part_key": "polish",
+          "part_price": 0,
+          "labor_hours": 0.2
+        },
+        {
+          "desc": "Headlamps - R&I + aim",
+          "area": "headlights",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.8
+        },
+        {
+          "desc": "Hood - R&I",
+          "area": "hood",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.8
+        },
+        {
+          "desc": "Hood - blend",
+          "area": "hood",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.5
+        },
+        {
+          "desc": "LT fender (OEM) - replace",
+          "area": "left front fender",
+          "part_key": "fender",
+          "part_price": 339.0,
+          "labor_hours": 2.4
+        },
+        {
+          "desc": "LT fender - refinish incl. clear coat + edging",
+          "area": "left front fender",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 3.4
+        },
+        {
+          "desc": "LT fender liner - replace",
+          "area": "left front fender",
+          "part_key": "other",
+          "part_price": 90.9,
+          "labor_hours": 0
+        },
+        {
+          "desc": "LT front door outer panel - blend",
+          "area": "left front door",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.1
+        },
+        {
+          "desc": "LT door weatherstrip - replace",
+          "area": "left front door",
+          "part_key": "other",
+          "part_price": 55.9,
+          "labor_hours": 0.7
+        },
+        {
+          "desc": "LT front door - R&I trim, glass, mirror, moldings, handle, carrier",
+          "area": "left front door",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 5.4
+        },
+        {
+          "desc": "Pre- and post-repair scans",
+          "area": "general",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 2.0
+        },
+        {
+          "desc": "Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 35.0,
+          "labor_hours": 7.4
+        },
+        {
+          "desc": "Paint supplies (13.6 paint hr x $35)",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 476.0,
+          "labor_hours": 0
+        }
+      ]
+    },
+    "loss_of_use": {
+      "days_claimed": 25,
+      "daily_rate": 73.95
+    },
+    "real_outcome": "Carrier paid $4,094.64 total: the full $3,231.25 repair plus $863.39 loss of use, about $985 less than the $1,848.75 loss of use demanded.",
+    "source_note": "Anonymized real fleet claim. Demand letter states loss of use $1,848.75; 25 days x $73.95 is the exact per-day split (the unit's rental agreement ran 25 days).",
+    "raw_packet": "CLAIM DEMO-002. Vehicle: 2020 Chrysler Voyager LXI, fleet unit V-204 (anonymized). Carrier A. Point of impact: left front. Days to repair (appraiser): 9. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: cover damaged at left side, bracket broken; headlights: R&I and aim only; hood: blend only; left front fender: fender damaged, replace; left front door: outer panel and weatherstrip damaged. ESTIMATE (labor $55/hr): Front bumper cover - repair + 1.5 hr; Front bumper assy - overhaul + 3.9 hr; Front bumper - refinish incl. clear coat + 4.6 hr; LT side bracket - replace $7.55; License bracket - R&I + 0.2 hr; Headlamps - R&I + aim + 0.8 hr; Hood - R&I + 0.8 hr; Hood - blend + 1.5 hr; LT fender (OEM) - replace $339.00 + 2.4 hr; LT fender - refinish incl. clear coat + edging + 3.4 hr; LT fender liner - replace $90.90; LT front door outer panel - blend + 1.1 hr; LT door weatherstrip - replace $55.90 + 0.7 hr; LT front door - R&I trim, glass, mirror, moldings, handle, carrier + 5.4 hr; Pre- and post-repair scans + 2 hr; Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail $35.00 + 7.4 hr; Paint supplies (13.6 paint hr x $35) $476.00. LOSS OF USE: 25 days at $73.95/day = $1,848.75 (demand letter). Estimate total $3,231.25 incl. 8.875% tax."
+  },
+  {
+    "claim_id": "DEMO-003",
+    "title": "Four estimate lines sit above the published benchmark",
+    "pattern": "estimate lines over benchmark (anonymized real fleet claim); stronger than #001 (four lines, HIGH)",
+    "vehicle": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake)",
+    "renter": "Renter C (anonymized)",
+    "carrier": "Carrier C",
+    "rental_daily_rate": 0,
+    "pickup_inspection": [],
+    "return_inspection": [
+      {
+        "area": "front bumper",
+        "note": "left-front impact; bumper cover, absorber, impact bar and related hardware damaged"
+      },
+      {
+        "area": "left headlight",
+        "note": "left headlamp assembly damaged"
+      },
+      {
+        "area": "right headlight",
+        "note": "right headlamp assembly replaced on the estimate"
+      },
+      {
+        "area": "grille",
+        "note": "front grille damaged"
+      },
+      {
+        "area": "radiator support",
+        "note": "upper tie bar and air guides damaged"
+      },
+      {
+        "area": "ac condenser",
+        "note": "condenser replaced"
+      },
+      {
+        "area": "cooling",
+        "note": "radiator and intercooler damaged"
+      },
+      {
+        "area": "hood",
+        "note": "aluminum hood damaged"
+      },
+      {
+        "area": "left front fender",
+        "note": "left fender, liner, mount panel and flare damaged"
+      },
+      {
+        "area": "right front fender",
+        "note": "right fender blended; liner and flare R&I"
+      },
+      {
+        "area": "left front structure",
+        "note": "left rail end replaced; outer rail repaired"
+      },
+      {
+        "area": "left front door",
+        "note": "left outer door panel repaired and refinished"
+      },
+      {
+        "area": "electrical",
+        "note": "low-note horn replaced"
+      },
+      {
+        "area": "pillars and rocker",
+        "note": "left uniside blended; rocker and windshield-pillar trim R&I"
+      },
+      {
+        "area": "cowl",
+        "note": "cowl grille R&I"
+      },
+      {
+        "area": "windshield",
+        "note": "windshield repaired; washer pump replaced"
+      },
+      {
+        "area": "left front wheel",
+        "note": "left front alloy wheel and tire replaced"
+      }
+    ],
+    "estimate": {
+      "shop": "Carrier-assigned appraiser C (CCC-format preliminary estimate)",
+      "labor_rate": 54,
+      "line_items": [
+        {
+          "desc": "Front bumper - overhaul + park-sensor and headlamp-washer add",
+          "area": "front bumper",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 6.0
+        },
+        {
+          "desc": "Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)",
+          "area": "front bumper",
+          "part_key": "bumper_cover",
+          "part_price": 1540.34,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets",
+          "area": "front bumper",
+          "part_key": "other",
+          "part_price": 2965.22,
+          "labor_hours": 3.7
+        },
+        {
+          "desc": "LT Headlamp assy code JB0B - replace (OEM)",
+          "area": "left headlight",
+          "part_key": "headlight",
+          "part_price": 2984.68,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "Aim headlamps",
+          "area": "left headlight",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "LT headlamp washer, hose and fog lamp - replace",
+          "area": "left headlight",
+          "part_key": "other",
+          "part_price": 271.37,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "LKQ RT Headlamp assy code JB0B +25% - replace",
+          "area": "right headlight",
+          "part_key": "headlight",
+          "part_price": 1875.0,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "Front grille w/o camera + clips - replace (OEM)",
+          "area": "grille",
+          "part_key": "other",
+          "part_price": 634.08,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Upper tie bar, guides, baffles and deflectors - replace + refinish",
+          "area": "radiator support",
+          "part_key": "other",
+          "part_price": 569.85,
+          "labor_hours": 1.2
+        },
+        {
+          "desc": "A/M condenser + frame + A/C service 1234yf +25%",
+          "area": "ac condenser",
+          "part_key": "other",
+          "part_price": 652.19,
+          "labor_hours": 0
+        },
+        {
+          "desc": "A/M radiator + intercooler and hardware - replace; fan R&I",
+          "area": "cooling",
+          "part_key": "other",
+          "part_price": 1011.1,
+          "labor_hours": 5.7
+        },
+        {
+          "desc": "A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges",
+          "area": "hood",
+          "part_key": "other",
+          "part_price": 2967.62,
+          "labor_hours": 9.0
+        },
+        {
+          "desc": "A/M CAPA LT Fender (ALU) - replace + refinish",
+          "area": "left front fender",
+          "part_key": "fender",
+          "part_price": 737.0,
+          "labor_hours": 5.9
+        },
+        {
+          "desc": "LT fender mount panel, liner, trim, filler and flare - replace/R&I",
+          "area": "left front fender",
+          "part_key": "other",
+          "part_price": 452.89,
+          "labor_hours": 1.5
+        },
+        {
+          "desc": "RT fender blend + liner and flare R&I",
+          "area": "right front fender",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 2.1
+        },
+        {
+          "desc": "LT rail end - replace; LT outer rail - repair + refinish",
+          "area": "left front structure",
+          "part_key": "other",
+          "part_price": 291.79,
+          "labor_hours": 2.1
+        },
+        {
+          "desc": "LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I",
+          "area": "left front door",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 6.8
+        },
+        {
+          "desc": "Low-note horn - replace",
+          "area": "electrical",
+          "part_key": "other",
+          "part_price": 80.39,
+          "labor_hours": 0.2
+        },
+        {
+          "desc": "LT uniside blend; rocker moldings and windshield-pillar trim",
+          "area": "pillars and rocker",
+          "part_key": "other",
+          "part_price": 95.59,
+          "labor_hours": 2.3
+        },
+        {
+          "desc": "Cowl grille R&I",
+          "area": "cowl",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.7
+        },
+        {
+          "desc": "Windshield repair + lamp-washer pump and AC label",
+          "area": "windshield",
+          "part_key": "other",
+          "part_price": 120.52,
+          "labor_hours": 0.6
+        },
+        {
+          "desc": "LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance",
+          "area": "left front wheel",
+          "part_key": "other",
+          "part_price": 451.74,
+          "labor_hours": 0.4
+        },
+        {
+          "desc": "Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets",
+          "area": "general",
+          "part_key": "repair",
+          "part_price": 89.95,
+          "labor_hours": 6.6
+        },
+        {
+          "desc": "Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc.",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 602.6,
+          "labor_hours": 2.1
+        }
+      ]
+    },
+    "loss_of_use": {
+      "days_claimed": 0,
+      "daily_rate": 0
+    },
+    "real_outcome": "The carrier paid the net repair bill of $22,471.08 in full (after a $1,000 deductible). The four over-benchmark lines were not cut.",
+    "source_note": "Anonymized real fleet claim; estimate figures transcribed from the CCC preliminary estimate. Shop total $23,471.08 incl. tax; net $22,471.08 after deductible. No loss of use was claimed.",
+    "raw_packet": "CLAIM DEMO-003. Vehicle: 2021 Volvo XC90 T5 Momentum, fleet unit S-187 (anonymized). Carrier C. Point of impact: left front. Days to repair (appraiser): 12. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: left-front impact; bumper cover, absorber, impact bar and related hardware damaged; left headlight: left headlamp assembly damaged; right headlight: right headlamp assembly replaced on the estimate; grille: front grille damaged; radiator support: upper tie bar and air guides damaged; ac condenser: condenser replaced; cooling: radiator and intercooler damaged; hood: aluminum hood damaged; left front fender: left fender, liner, mount panel and flare damaged; right front fender: right fender blended; liner and flare R&I; left front structure: left rail end replaced; outer rail repaired; left front door: left outer door panel repaired and refinished; electrical: low-note horn replaced; pillars and rocker: left uniside blended; rocker and windshield-pillar trim R&I; cowl: cowl grille R&I; windshield: windshield repaired; washer pump replaced; left front wheel: left front alloy wheel and tire replaced. ESTIMATE (labor $54/hr): Front bumper - overhaul + park-sensor and headlamp-washer add + 6 hr; Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) $1,540.34; Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets $2,965.22 + 3.7 hr; LT Headlamp assy code JB0B - replace (OEM) $2,984.68 + 0.4 hr; Aim headlamps + 0.5 hr; LT headlamp washer, hose and fog lamp - replace $271.37 + 0.4 hr; LKQ RT Headlamp assy code JB0B +25% - replace $1,875.00 + 0.4 hr; Front grille w/o camera + clips - replace (OEM) $634.08; Upper tie bar, guides, baffles and deflectors - replace + refinish $569.85 + 1.2 hr; A/M condenser + frame + A/C service 1234yf +25% $652.19; A/M radiator + intercooler and hardware - replace; fan R&I $1,011.10 + 5.7 hr; A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges $2,967.62 + 9 hr; A/M CAPA LT Fender (ALU) - replace + refinish $737.00 + 5.9 hr; LT fender mount panel, liner, trim, filler and flare - replace/R&I $452.89 + 1.5 hr; RT fender blend + liner and flare R&I + 2.1 hr; LT rail end - replace; LT outer rail - repair + refinish $291.79 + 2.1 hr; LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I + 6.8 hr; Low-note horn - replace $80.39 + 0.2 hr; LT uniside blend; rocker moldings and windshield-pillar trim $95.59 + 2.3 hr; Cowl grille R&I + 0.7 hr; Windshield repair + lamp-washer pump and AC label $120.52 + 0.6 hr; LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance $451.74 + 0.4 hr; Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets $89.95 + 6.6 hr; Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc. $602.60 + 2.1 hr. LOSS OF USE: none claimed on this file. Estimate total $23,471.08 incl. 8.875% tax; net $22,471.08 after $1,000 deductible. Labor 39.5 body + 19.1 paint hrs."
+  },
+  {
+    "claim_id": "DEMO-004",
+    "title": "Clean claim (control)",
+    "pattern": "none - control (anonymized real fleet claim)",
+    "vehicle": "2018 Chevrolet Malibu 1LT (fleet unit #K-311, VIN 1G1ZB5AT0MF654235 - fake)",
+    "renter": "Renter D (anonymized)",
+    "carrier": "Carrier D",
+    "rental_daily_rate": 65.99,
+    "pickup_inspection": [],
+    "return_inspection": [
+      {
+        "area": "front bumper",
+        "note": "left front corner impact"
+      },
+      {
+        "area": "front lamps",
+        "note": "R&I and check only"
+      },
+      {
+        "area": "hood",
+        "note": "blend only"
+      },
+      {
+        "area": "right front fender",
+        "note": "dent, repair"
+      },
+      {
+        "area": "left front fender",
+        "note": "dent, repair"
+      },
+      {
+        "area": "right front door mirror",
+        "note": "mirror broken"
+      },
+      {
+        "area": "right front mirror cover",
+        "note": "cover broken"
+      },
+      {
+        "area": "right front door",
+        "note": "frame molding R&I"
+      },
+      {
+        "area": "left rear door",
+        "note": "dent, repair"
+      },
+      {
+        "area": "left quarter panel",
+        "note": "side body damage, repair"
+      },
+      {
+        "area": "left quarter glass",
+        "note": "R&I for repair"
+      },
+      {
+        "area": "rear bumper",
+        "note": "cover damage, repair"
+      }
+    ],
+    "estimate": {
+      "shop": "Independent appraiser B (Mitchell-format estimate + Supplement 1)",
+      "labor_rate": 55,
+      "line_items": [
+        {
+          "desc": "Front bumper cover (OEM, new) - replace + overhaul",
+          "area": "front bumper",
+          "part_key": "bumper_cover",
+          "part_price": 679.45,
+          "labor_hours": 3.4
+        },
+        {
+          "desc": "Front bumper cover - refinish",
+          "area": "front bumper",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 3.0
+        },
+        {
+          "desc": "Front collision-avoidance calibration (sublet)",
+          "area": "front bumper",
+          "part_key": "adas_cal",
+          "part_price": 275.0,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Headlamps check/adjust + R&I front combination lamps",
+          "area": "front lamps",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 1.0
+        },
+        {
+          "desc": "Hood - R&I",
+          "area": "hood",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.6
+        },
+        {
+          "desc": "Hood - blend",
+          "area": "hood",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.1
+        },
+        {
+          "desc": "RT fender - repair",
+          "area": "right front fender",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 1.0
+        },
+        {
+          "desc": "RT fender - refinish",
+          "area": "right front fender",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 2.0
+        },
+        {
+          "desc": "LT fender - repair",
+          "area": "left front fender",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 1.0
+        },
+        {
+          "desc": "LT fender - refinish",
+          "area": "left front fender",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.8
+        },
+        {
+          "desc": "RT front door mirror - replace (S1)",
+          "area": "right front door mirror",
+          "part_key": "other",
+          "part_price": 358.02,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "RT mirror cover - replace (S1)",
+          "area": "right front mirror cover",
+          "part_key": "other",
+          "part_price": 62.0,
+          "labor_hours": 0
+        },
+        {
+          "desc": "RT mirror cover - refinish (S1)",
+          "area": "right front mirror cover",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 0.5
+        },
+        {
+          "desc": "RT front upper door frame molding - R&I (S1)",
+          "area": "right front door",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 0.2
+        },
+        {
+          "desc": "LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1)",
+          "area": "left rear door",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 3.7
+        },
+        {
+          "desc": "LT rear door - refinish (S1)",
+          "area": "left rear door",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.8
+        },
+        {
+          "desc": "LT side body panel - repair + R&I trim, rear seat (S1)",
+          "area": "left quarter panel",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 4.2
+        },
+        {
+          "desc": "LT quarter panel - refinish (S1)",
+          "area": "left quarter panel",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 1.6
+        },
+        {
+          "desc": "LT quarter glass - R&I + adhesive (S1)",
+          "area": "left quarter glass",
+          "part_key": "other",
+          "part_price": 25.0,
+          "labor_hours": 2.0
+        },
+        {
+          "desc": "Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1)",
+          "area": "rear bumper",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 6.3
+        },
+        {
+          "desc": "Rear bumper cover - refinish (S1)",
+          "area": "rear bumper",
+          "part_key": "refinish",
+          "part_price": 0,
+          "labor_hours": 2.6
+        },
+        {
+          "desc": "Clear coat, tint, finish sand & buff, mask (refinish ops)",
+          "area": "general",
+          "part_key": "refinish",
+          "part_price": 5.0,
+          "labor_hours": 9.7
+        },
+        {
+          "desc": "Pre- and post-repair scans (mechanical)",
+          "area": "general",
+          "part_key": "repair",
+          "part_price": 0,
+          "labor_hours": 2.0
+        },
+        {
+          "desc": "Paint/materials $950 + detail, rust coating, hazmat, flex additive $107",
+          "area": "general",
+          "part_key": "materials",
+          "part_price": 1057.0,
+          "labor_hours": 0
+        },
+        {
+          "desc": "Mechanical labor rate difference (2.0 hr at $95 vs $55)",
+          "area": "general",
+          "part_key": "other",
+          "part_price": 80.0,
+          "labor_hours": 0
+        }
+      ]
+    },
+    "loss_of_use": {
+      "days_claimed": 13,
+      "daily_rate": 65.99
+    },
+    "real_outcome": "Loss of use 13 days x $65.99 = $857.87 against a 50-hour repair. No prior damage noted. Parts and labor within benchmark.",
+    "source_note": "Anonymized real fleet claim; estimate figures transcribed from the shop estimate/supplement.",
+    "raw_packet": "CLAIM DEMO-004. Vehicle: 2018 Chevrolet Malibu 1LT, fleet unit K-311 (anonymized). Carrier D. Point of impact: left front corner; secondary right side; supplement adds left rear. PICKUP INSPECTION: no prior damage noted (appraiser: none visible). APPRAISER DAMAGE NOTES: front bumper: left front corner impact; front lamps: R&I and check only; hood: blend only; right front fender: dent, repair; left front fender: dent, repair; right front door mirror: mirror broken; right front mirror cover: cover broken; right front door: frame molding R&I; left rear door: dent, repair; left quarter panel: side body damage, repair; left quarter glass: R&I for repair; rear bumper: cover damage, repair. ESTIMATE (labor $55/hr): Front bumper cover (OEM, new) - replace + overhaul $679.45 + 3.4 hr; Front bumper cover - refinish + 3 hr; Front collision-avoidance calibration (sublet) $275.00; Headlamps check/adjust + R&I front combination lamps + 1 hr; Hood - R&I + 0.6 hr; Hood - blend + 1.1 hr; RT fender - repair + 1 hr; RT fender - refinish + 2 hr; LT fender - repair + 1 hr; LT fender - refinish + 1.8 hr; RT front door mirror - replace (S1) $358.02 + 0.5 hr; RT mirror cover - replace (S1) $62.00; RT mirror cover - refinish (S1) + 0.5 hr; RT front upper door frame molding - R&I (S1) + 0.2 hr; LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1) + 3.7 hr; LT rear door - refinish (S1) + 1.8 hr; LT side body panel - repair + R&I trim, rear seat (S1) + 4.2 hr; LT quarter panel - refinish (S1) + 1.6 hr; LT quarter glass - R&I + adhesive (S1) $25.00 + 2 hr; Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1) + 6.3 hr; Rear bumper cover - refinish (S1) + 2.6 hr; Clear coat, tint, finish sand & buff, mask (refinish ops) $5.00 + 9.7 hr; Pre- and post-repair scans (mechanical) + 2 hr; Paint/materials $950 + detail, rust coating, hazmat, flex additive $107 $1,057.00; Mechanical labor rate difference (2.0 hr at $95 vs $55) $80.00. LOSS OF USE: 13 days at $65.99/day = $857.87. Estimate gross total $5,761.09 incl. 8.875% tax."
+  }
+]

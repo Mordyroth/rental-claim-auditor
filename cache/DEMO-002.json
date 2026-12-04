@@ -1,0 +1,199 @@
+{
+ "claim_id": "DEMO-002",
+ "title": "Loss-of-use days outrun the repair hours",
+ "vehicle": "2020 Chrysler Voyager LXI (fleet unit #V-204, VIN 2C4RC1AG1PA013389 - fake)",
+ "risk_score": 43,
+ "level": "MEDIUM",
+ "flags": [
+  {
+   "rule": "loss_of_use_exceeds_repair_time",
+   "severity": 38,
+   "item": "Loss of use",
+   "amount": 665.5500000000001,
+   "evidence": "Length of rental vs documented repair cycle time: 25 days claimed, but 35.7 labor hrs supports ~16 days (hrs/4 + weekends + 3 admin). 9 excess days x $73.95 = $666 [PurCo formula; MWL loss-of-use chart, updated 1/13/22].",
+   "sources": [
+    {
+     "title": "PurCo - Loss of use formula (4 labor hours = 1 day; +2 weekend days per 5; +3 admin days)",
+     "url": "https://www.purco.com/resources/lost-of-use",
+     "as_of": "undated legal explainer",
+     "kind": "loss-of-use formula (4 labor hrs = 1 day, +2 weekend days per 5, +3 admin days)",
+     "short": "PurCo formula"
+    },
+    {
+     "title": "Matthiesen, Wickert & Lehrer - Loss of Use in All 50 States (formula & example)",
+     "url": "https://www.mwl-law.com/wp-content/uploads/2019/01/LOSS-OF-USE-CHART.pdf",
+     "as_of": "last updated 2022-01-13",
+     "kind": "law-firm 50-state loss-of-use chart, same formula",
+     "short": "MWL loss-of-use chart, updated 1/13/22"
+    },
+    {
+     "title": "Auto Rental News - Collecting loss-of-use (4 labor hours : 1 day ratio)",
+     "url": "https://www.autorentalnews.com/articles/collecting-loss-of-use-without-compromising-customer-service",
+     "as_of": "published 2003-05-01",
+     "kind": "trade-press article, 4 labor hrs : 1 day ratio; 23 years old",
+     "short": "Auto Rental News, 2003"
+    }
+   ]
+  }
+ ],
+ "amount_in_question": 665.55,
+ "estimate_total": 2967.85,
+ "loss_of_use_total": 1848.75,
+ "summary": "Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+ "action": "Refer to human adjuster review.",
+ "audio_url": "/static/audio/DEMO-002-fe95f95a.mp3",
+ "modes": {
+  "extraction": "fallback: structured fixture",
+  "benchmarks": "fallback: cached benchmark URLs",
+  "voice": "live ElevenLabs"
+ },
+ "extract_model": "fixture-parser (fallback)",
+ "run_mode": "cached",
+ "generated_at": "2026-12-03 18:22:19 EST",
+ "determinism": {
+  "deterministic": true,
+  "input_sha256": "4f6cb9a428c2ef8f",
+  "result_sha256": "6f85cf6f058371c1",
+  "note": "Same claim packet in -> same flags and risk score out. Rules and scoring are plain Python: no LLM, no randomness, no clock. Trace IDs and timestamps change per run; the result hash does not."
+ },
+ "provenance": {
+  "claim_data": "ANONYMIZED REAL FLEET CLAIMS: estimate lines, labor hours, rental days, daily rates and loss-of-use amounts come from real Rothschild Rentals claim files. Names, VINs, plates, claim/policy numbers, addresses and phones were replaced with fakes; carriers shown as Carrier A-D.",
+  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes.",
+  "sources_used": [
+   {
+    "title": "PurCo - Loss of use formula (4 labor hours = 1 day; +2 weekend days per 5; +3 admin days)",
+    "url": "https://www.purco.com/resources/lost-of-use",
+    "as_of": "undated legal explainer",
+    "kind": "loss-of-use formula (4 labor hrs = 1 day, +2 weekend days per 5, +3 admin days)"
+   },
+   {
+    "title": "Matthiesen, Wickert & Lehrer - Loss of Use in All 50 States (formula & example)",
+    "url": "https://www.mwl-law.com/wp-content/uploads/2019/01/LOSS-OF-USE-CHART.pdf",
+    "as_of": "last updated 2022-01-13",
+    "kind": "law-firm 50-state loss-of-use chart, same formula"
+   },
+   {
+    "title": "Auto Rental News - Collecting loss-of-use (4 labor hours : 1 day ratio)",
+    "url": "https://www.autorentalnews.com/articles/collecting-loss-of-use-without-compromising-customer-service",
+    "as_of": "published 2003-05-01",
+    "kind": "trade-press article, 4 labor hrs : 1 day ratio; 23 years old"
+   }
+  ]
+ },
+ "prism": {
+  "status": "not sent (set PRISM_KEY + PRISM_PROJECT_ID)",
+  "payload": {
+   "trace": {
+    "trace_id": "audit-DEMO-002-6c49ff55",
+    "project_id": "<PRISM_PROJECT_ID>",
+    "model": "fixture-parser (fallback)",
+    "agent_id": "rental-claim-auditor",
+    "agent_name": "Rental Damage Claim Auditor",
+    "session_id": "demo-DEMO-002",
+    "input_messages": [
+     {
+      "role": "user",
+      "content": "CLAIM DEMO-002. Vehicle: 2020 Chrysler Voyager LXI, fleet unit V-204 (anonymized). Carrier A. Point of impact: left front. Days to repair (appraiser): 9. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: cover damaged at left side, bracket broken; headlights: R&I and aim only; hood: blend only; left front fender: fender damaged, replace; left front door: outer panel and weatherstrip damaged. ESTIMATE (labor $55/hr): Front bumper cover - repair + 1.5 hr; Front bumper assy - overhaul + 3.9 hr; Front bumper - refinish incl. clear coat + 4.6 hr; LT side bracket - replace $7.55; License bracket - R&I + 0.2 hr; Headlamps - R&I + aim + 0.8 hr; Hood - R&I + 0.8 hr; Hood - blend + 1.5 hr; LT fender (OEM) - replace $339.00 + 2.4 hr; LT fender - refinish incl. clear coat + edging + 3.4 hr; LT fender liner - replace $90.90; LT front door outer panel - blend + 1.1 hr; LT door weatherstrip - replace $55.90 + 0.7 hr; LT front door - R&I trim, glass, mirror, moldings, handle, carrier + 5.4 hr; Pre- and post-repair scans + 2 hr; Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail $35.00 + 7.4 hr; Paint supplies (13.6 paint hr x $35) $476.00. LOSS OF USE: 25 days at $73.95/day = $1,848.75 (demand letter). Estimate total $3,231.25 incl. 8.875% tax."
+     }
+    ],
+    "output_message": "Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+    "latency_ms": 0,
+    "metadata": {
+     "claim_id": "DEMO-002",
+     "risk_score": 43,
+     "flags": 1,
+     "decision": "REFER_TO_HUMAN",
+     "mode": "cached",
+     "deterministic": true,
+     "input_sha256": "4f6cb9a428c2ef8f",
+     "result_sha256": "6f85cf6f058371c1"
+    }
+   },
+   "spans": {
+    "trace_id": "audit-DEMO-002-6c49ff55",
+    "project_id": "<PRISM_PROJECT_ID>",
+    "session_id": "demo-DEMO-002",
+    "spans": [
+     {
+      "span_id": "ce697fe3e7194f07",
+      "name": "llm_extract",
+      "span_type": "llm",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "CLAIM DEMO-002. Vehicle: 2020 Chrysler Voyager LXI, fleet unit V-204 (anonymized). Carrier A. Point of impact: left front. Days to repair (appraiser): 9. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: cover damaged at left side, bracket broken; headlights: R&I and aim only; hood: blend only; left front fender: fender damaged, replace; left front door: outer panel and weatherstrip damaged. ESTIMATE (labor $55/hr): Front bumper cover - repair + 1.5 hr; Front bumper assy - overhaul + 3.9 hr; Front bumper - refinish incl. clear coat + 4.6 hr; LT side bracket - replace $7.55; License bracket - R&I + 0.2 hr; Headlamps - R&I + aim + 0.8 hr; Hood - R&I + 0.8 hr; Hood - blend + 1.5 hr; LT fender (OEM) - replace $339.00 + 2.4 hr; LT fender - refinish incl. clear coat + edging + 3.4 hr; LT fender liner - replace $90.90; LT front door outer panel - blend + 1.1 hr; LT door weatherstrip - replace $55.90 + 0.7 hr; LT front door - R&I trim, glass, mirror, moldings, handle, carrier + 5.4 hr; Pre- and post-repair scans + 2 hr; Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail $35.00 + 7.4 hr; Paint supplies (13.6 paint hr x $35) $476.00. LOSS OF USE: 25 days at $73.95/day = $1,848.75 (demand letter). Estimate total $3,231.25 incl. 8.875% tax.",
+      "output_text": "{\"vehicle\": \"2020 Chrysler Voyager LXI (fleet unit #V-204, VIN 2C4RC1AG1PA013389 - fake)\", \"pickup_inspection\": [], \"return_inspection\": [{\"area\": \"front bumper\", \"note\": \"cover damaged at left side, bracket broken\"}, {\"area\": \"headlights\", \"note\": \"R&I and aim only\"}, {\"area\": \"hood\", \"note\": \"blend only\"}, {\"area\": \"left front fender\", \"note\": \"fender damaged, replace\"}, {\"area\": \"left front door\", \"note\": \"outer panel and weatherstrip damaged\"}], \"estimate\": {\"shop\": \"Independent appraiser A (CCC-format estimate)\", \"labor_rate\": 55, \"line_items\": [{\"desc\": \"Front bumper cover - repair\", \"area\": \"front bumper\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 1.5}, {\"desc\": \"Front bumper assy - overhaul\", \"area\": \"front bumper\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 3.9}, {\"desc\": \"Front bumper - refinish incl. clear coat\", \"area\": \"front bumper\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 4.6}, {\"desc\": \"LT side bracket - replace\", \"area\": \"front bumper\", \"part_key\": \"other\", \"part_price\": 7.55, \"labor_hours\": 0}, {\"desc\": \"License bracket - R&I\", \"area\": \"front bumper\", \"part_key\": \"polish\", \"part_price\": 0, \"labor_hours\": 0.2}, {\"desc\": \"Headlamps - R&I + aim\", \"area\": \"headlights\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.8}, {\"desc\": \"Hood - R&I\", \"area\": \"hood\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.8}, {\"desc\": \"Hood - blend\", \"area\": \"hood\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.5}, {\"desc\": \"LT fender (OEM) - replace\", \"area\": \"left front fender\", \"part_key\": \"fender\", \"part_price\": 339.0, \"labor_hours\": 2.4}, {\"desc\": \"LT fender - refinish incl. clear coat + edging\", \"area\": \"left front fender\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 3.4}, {\"desc\": \"LT fender liner - replace\", \"area\": \"left front fender\", \"part_key\": \"other\", \"part_price\": 90.9, \"labor_hours\": 0}, {\"desc\": \"LT front door outer panel - blend\", \"area\": \"left front door\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.1}, {\"desc\": \"LT door weatherstrip - replace\", \"area\": \"left front door\", \"part_key\": \"other\", \"part_price\": 55.9, \"labor_hours\": 0.7}, {\"desc\": \"LT front door - R&I trim, glass, mirror, moldings, handle, carrier\", \"area\": \"left front door\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 5.4}, {\"desc\": \"Pre- and post-repair scans\", \"area\": \"general\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 2.0}, {\"desc\": \"Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail\", \"area\": \"general\", \"part_key\": \"materials\", \"part_price\": 35.0, \"labor_hours\": 7.4}, {\"desc\": \"Paint supplies (13.6 paint hr x $35)\", \"area\": \"general\", \"part_key\": \"materials\", \"part_price\": 476.0, \"labor_hours\": 0}]}, \"loss_of_use\": {\"days_claimed\": 25, \"daily_rate\": 73.95}}",
+      "status": "ok",
+      "model": "fixture-parser (fallback)"
+     },
+     {
+      "span_id": "e78454b173534cb5",
+      "name": "rule:pre_existing_damage",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"pickup_areas\": []}",
+      "output_text": "no match",
+      "status": "ok"
+     },
+     {
+      "span_id": "1dd5b14182ee40d3",
+      "name": "rule:padding",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"line_items\": 17, \"labor_rate\": 55}",
+      "output_text": "no match",
+      "status": "ok"
+     },
+     {
+      "span_id": "400d94ae2af844d6",
+      "name": "rule:loss_of_use",
+      "span_type": "rule",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"labor_hours\": 35.7, \"repair_days\": 8.93, \"allowed_days\": 16, \"claimed_days\": 25}",
+      "output_text": "[{\"rule\": \"loss_of_use_exceeds_repair_time\", \"severity\": 38, \"item\": \"Loss of use\", \"amount\": 665.5500000000001, \"evidence\": \"Length of rental vs documented repair cycle time: 25 days claimed, but 35.7 labor hrs supports ~16 days (hrs/4 + weekends + 3 admin). 9 excess days x $73.95 = $666 [PurCo formula; MWL loss-of-use chart, updated 1/13/22].\"}]",
+      "status": "ok"
+     },
+     {
+      "span_id": "537d3abe4ea34766",
+      "name": "benchmark_lookup:loss_of_use",
+      "span_type": "tool",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "loss of use formula labor hours divided by 4 repair days rental",
+      "output_text": "[{\"title\": \"PurCo - Loss of use formula (4 labor hours = 1 day; +2 weekend days per 5; +3 admin days)\", \"url\": \"https://www.purco.com/resources/lost-of-use\", \"as_of\": \"undated legal explainer\", \"kind\": \"loss-of-use formula (4 labor hrs = 1 day, +2 weekend days per 5, +3 admin days)\", \"short\": \"PurCo formula\"}, {\"title\": \"Matthiesen, Wickert & Lehrer - Loss of Use in All 50 States (formula & example)\", \"url\": \"https://www.mwl-law.com/wp-content/uploads/2019/01/LOSS-OF-USE-CHART.pdf\", \"as_of\": \"last updated 2022-01-13\", \"kind\": \"law-firm 50-state loss-of-use chart, same formula\", \"short\": \"MWL loss-of-use chart, updated 1/13/22\"}, {\"title\": \"Auto Rental News - Collecting loss-of-use (4 labor hours : 1 day ratio)\", \"url\": \"https://www.autorentalnews.com/articles/collecting-loss-of-use-without-compromising-customer-service\", \"as_of\": \"published 2003-05-01\", \"kind\": \"trade-press article, 4 labor hrs : 1 day ratio; 23 years old\", \"short\": \"Auto Rental News, 2003\"}]",
+      "status": "ok"
+     },
+     {
+      "span_id": "22ac1ba1f5fd4f05",
+      "name": "decision",
+      "span_type": "decision",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "{\"flags\": 1, \"score\": 43}",
+      "output_text": "{\"risk_score\": 43, \"level\": \"MEDIUM\", \"action\": \"REFER_TO_HUMAN_ADJUSTER\", \"auto_deny\": false}",
+      "status": "ok"
+     },
+     {
+      "span_id": "05462b039d8b4f73",
+      "name": "elevenlabs_tts",
+      "span_type": "tool",
+      "start_time": "2026-12-03T23:22:19Z",
+      "end_time": "2026-12-03T23:22:19Z",
+      "duration_ms": 0,
+      "input_text": "Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
+      "output_text": "/static/audio/DEMO-002-fe95f95a.mp3",
+      "status": "ok"
+     }
+    ]
+   }
+  }
+ }
+}
