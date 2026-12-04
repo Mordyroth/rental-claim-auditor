@@ -34,6 +34,15 @@ PART_BENCH = {
   "pdr":          {"high": 350, "range": "$100-$350", "src": ["cre_camry"]},
 }
 LABOR_BENCH = 86.0  # national posted body rate, NABR June 2026
+RULES_VERSION = os.environ.get("RULES_VERSION", "2")
+# v2 fix: a published price range is applied only to the vehicle class it was published for.
+BENCH_SCOPE = "Toyota Camry guide ranges - applied to mainstream makes only"
+PREMIUM_MAKES = ("alfa romeo","land rover","mercedes-benz","mercedes","acura","audi","bmw","cadillac","genesis","infiniti","jaguar","lexus","lincoln","lucid","maserati","polestar","porsche","rivian","tesla","volvo")
+def out_of_scope_make(vehicle):
+    v = re.sub(r"^\s*\d{4}\s+", "", (vehicle or "").lower())
+    for mk in PREMIUM_MAKES:
+        if v.startswith(mk): return mk
+    return None
 
 PRISM_URL = os.environ.get("PRISM_BASE", "https://api.prism.blockconvey.com")
 
@@ -150,7 +159,11 @@ def rule_padding(d, tr, st):
             flags.append({"rule": "unrelated_item", "severity": 15, "item": li["desc"], "amount": round(amt, 2),
                 "evidence": f'"{li["desc"]}" is on the {li["area"]}, but the return inspection only shows damage to: {", ".join(sorted(dmg_areas))}.'})
         b = PART_BENCH.get(pk)
-        if b and not is_dup and li.get("part_price", 0) > 1.5 * b["high"]:
+        oos = out_of_scope_make(d.get("vehicle")) if RULES_VERSION != "1" else None
+        if b and not is_dup and oos and li.get("part_price", 0) > 1.5 * b["high"]:
+            st.setdefault("not_checked", []).append({"item": li["desc"], "part_price": li["part_price"],
+                "reason": f'No published price range for this vehicle class ({oos.title()}). The {b["range"]} range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.'})
+        elif b and not is_dup and li.get("part_price", 0) > 1.5 * b["high"]:
             flags.append({"rule": "price_above_benchmark", "severity": 15, "item": li["desc"], "amount": li["part_price"] - b["high"],
                 "evidence": f'{li["desc"]} priced ${li["part_price"]:,.0f} vs. benchmark {b["range"]} ({li["part_price"]/b["high"]:.1f}x the high end) [{SRC[b["src"][0]]["short"]}].', "bench_key": pk})
     if est["labor_rate"] > 1.35 * LABOR_BENCH:
@@ -159,6 +172,7 @@ def rule_padding(d, tr, st):
             "amount": round((est["labor_rate"] - LABOR_BENCH) * hrs, 2),
             "evidence": f'Labor billed at ${est["labor_rate"]}/hr vs. ${LABOR_BENCH:.0f}/hr national posted body rate; {hrs:.1f} hrs = ${(est["labor_rate"]-LABOR_BENCH)*hrs:,.0f} over [{SRC["nabr"]["short"]}].', "bench_key": "labor"})
     tr.span("rule:padding", "rule", {"line_items": len(est["line_items"]), "labor_rate": est["labor_rate"]}, flags or "no match", t)
+    if st.get("not_checked"): tr.span("rule:benchmark_scope", "rule", {"vehicle": d.get("vehicle"), "benchmark": BENCH_SCOPE}, st["not_checked"], t)
     veh = d.get("vehicle", "vehicle")
     for f in flags:
         bk = f.get("bench_key")
@@ -206,14 +220,14 @@ def prism_payload(tr, claim, result):
     return {
       "trace": {"trace_id": tr.trace_id, "project_id": os.environ.get("PRISM_PROJECT_ID", "<PRISM_PROJECT_ID>"),
         "model": result["extract_model"], "agent_id": "rental-claim-auditor", "agent_name": "Rental Damage Claim Auditor",
-        "session_id": f"demo-{claim['claim_id']}",
+        "session_id": f"{'before-fix' if RULES_VERSION == '1' else 'after-fix'}-{claim['claim_id']}",
         "input_messages": [{"role": "user", "content": claim["raw_packet"]}],
         "output_message": result["summary"], "latency_ms": _now_ms() - tr.t0,
-        "metadata": {"claim_id": claim["claim_id"], "risk_score": result["risk_score"], "flags": len(result["flags"]),
+        "metadata": {"claim_id": claim["claim_id"], "rules_version": "v" + RULES_VERSION, "run": "before fix" if RULES_VERSION == "1" else "after fix", "risk_score": result["risk_score"], "flags": len(result["flags"]),
                      "decision": "REFER_TO_HUMAN" if result["flags"] else "STANDARD_PROCESSING", "mode": tr.mode,
                      "deterministic": True, "input_sha256": result["determinism"]["input_sha256"], "result_sha256": result["determinism"]["result_sha256"]}},
       "spans": {"trace_id": tr.trace_id, "project_id": os.environ.get("PRISM_PROJECT_ID", "<PRISM_PROJECT_ID>"),
-        "session_id": f"demo-{claim['claim_id']}",
+        "session_id": f"{'before-fix' if RULES_VERSION == '1' else 'after-fix'}-{claim['claim_id']}",
         "spans": [{k: (time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(v/1000)) + 'Z' if k in ('start_time','end_time') else v)
                    for k, v in s.items() if k != "metadata"} for s in tr.spans]}}
 
@@ -237,14 +251,16 @@ def provenance_block(result):
             if s.get("url") and s["url"] not in seen:
                 seen.add(s["url"]); out.append({"title": s["title"], "url": s["url"], "as_of": s.get("as_of", "n/a"), "kind": s.get("kind", "n/a")})
     return {"claim_data": "ANONYMIZED REAL FLEET CLAIMS: estimate lines, labor hours, rental days, daily rates and loss-of-use amounts come from real Rothschild Rentals claim files. Names, VINs, plates, claim/policy numbers, addresses and phones were replaced with fakes; carriers shown as Carrier A-D.",
-            "benchmarks": ("Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). "
-                           "Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes."),
+            "benchmarks": ("Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). " +
+                           ("Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes." if RULES_VERSION == "1" else
+                            "Cited pages are real. The part price ranges come from Toyota Camry guides; rules v2 applies them to mainstream makes only and does not price-check other makes. Checked against the real outcome on four claims; that is a test set, not a measured error rate.")),
             "sources_used": out}
 
 def determinism_block(claim, result):
     """Hash of everything that decides the outcome (no timestamps, ids, or benchmark-source text)."""
     core = {"risk_score": result["risk_score"], "level": result["level"], "amount_in_question": result["amount_in_question"],
             "flags": [[f["rule"], f["item"], f["amount"], f["severity"], f["evidence"]] for f in result["flags"]]}
+    if result.get("not_checked"): core["not_checked"] = [[n["item"], n["part_price"], n["reason"]] for n in result["not_checked"]]
     return {"deterministic": True,
             "input_sha256": hashlib.sha256(claim["raw_packet"].encode()).hexdigest()[:16],
             "result_sha256": _sha(core)[:16],
@@ -273,6 +289,11 @@ def audit(claim_id, mode="live", with_audio=True):
     else:
         summary = (f"Claim {claim_id}, {d['vehicle'].split('(')[0].strip()}. Risk score {score} of 100, LOW. No flags; amounts are within benchmarks "
                    "and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.")
+    nc = st.get("not_checked", [])
+    if nc and not flags:
+        summary = (f"Claim {claim_id}, {d['vehicle'].split('(')[0].strip()}. Risk score {score} of 100, LOW. No flags. "
+                   f"{len(nc)} part line{'s' if len(nc)!=1 else ''} not price-checked: there is no published price range for this vehicle class, so nothing is flagged. "
+                   "Recommend standard processing, with human adjuster sign-off.")
     tr.span("decision", "decision", {"flags": len(flags), "score": score},
             {"risk_score": score, "level": level, "action": "REFER_TO_HUMAN_ADJUSTER" if flags else "STANDARD_PROCESSING_HUMAN_SIGNOFF",
              "auto_deny": False}, t)
@@ -290,6 +311,7 @@ def audit(claim_id, mode="live", with_audio=True):
               "audio_url": audio, "modes": {"extraction": extract_mode, "benchmarks": st.get("tavily_mode", "n/a (no benchmark lookups needed)"),
               "voice": audio_mode}, "extract_model": tr.spans[0].get("model", "n/a"), "run_mode": mode,
               "generated_at": time.strftime("%Y-%m-%d %H:%M:%S %Z")}
+    result["not_checked"] = st.get("not_checked", []); result["rules_version"] = "v" + RULES_VERSION
     result["determinism"] = determinism_block(claim, result)
     result["provenance"] = provenance_block(result)
     payload = prism_payload(tr, claim, result)

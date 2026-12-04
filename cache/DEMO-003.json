@@ -2,177 +2,99 @@
  "claim_id": "DEMO-003",
  "title": "Four estimate lines sit above the published benchmark",
  "vehicle": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake)",
- "risk_score": 65,
- "level": "HIGH",
- "flags": [
-  {
-   "rule": "price_above_benchmark",
-   "severity": 15,
-   "item": "Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)",
-   "amount": 940.3399999999999,
-   "evidence": "Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) priced $1,540 vs. benchmark $300-$600 OEM (2.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
-   "bench_key": "bumper_cover",
-   "sources": [
-    {
-     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
-     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
-     "as_of": "undated page; verified live 2026-12-03",
-     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
-     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
-    },
-    {
-     "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
-     "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
-     "as_of": "page updated 2024-11-28",
-     "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old",
-     "short": "CarParts.com, updated 11/2024"
-    }
-   ]
-  },
-  {
-   "rule": "price_above_benchmark",
-   "severity": 15,
-   "item": "LT Headlamp assy code JB0B - replace (OEM)",
-   "amount": 2284.68,
-   "evidence": "LT Headlamp assy code JB0B - replace (OEM) priced $2,985 vs. benchmark $350-$700 OEM (4.3x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
-   "bench_key": "headlight",
-   "sources": [
-    {
-     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
-     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
-     "as_of": "undated page; verified live 2026-12-03",
-     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
-     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
-    },
-    {
-     "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
-     "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
-     "as_of": "page updated 2024-11-28",
-     "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old",
-     "short": "CarParts.com, updated 11/2024"
-    }
-   ]
-  },
-  {
-   "rule": "price_above_benchmark",
-   "severity": 15,
-   "item": "LKQ RT Headlamp assy code JB0B +25% - replace",
-   "amount": 1175.0,
-   "evidence": "LKQ RT Headlamp assy code JB0B +25% - replace priced $1,875 vs. benchmark $350-$700 OEM (2.7x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
-   "bench_key": "headlight",
-   "sources": [
-    {
-     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
-     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
-     "as_of": "undated page; verified live 2026-12-03",
-     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
-     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
-    },
-    {
-     "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
-     "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
-     "as_of": "page updated 2024-11-28",
-     "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old",
-     "short": "CarParts.com, updated 11/2024"
-    }
-   ]
-  },
-  {
-   "rule": "price_above_benchmark",
-   "severity": 15,
-   "item": "A/M CAPA LT Fender (ALU) - replace + refinish",
-   "amount": 287.0,
-   "evidence": "A/M CAPA LT Fender (ALU) - replace + refinish priced $737 vs. benchmark $150-$450 (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].",
-   "bench_key": "fender",
-   "sources": [
-    {
-     "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
-     "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
-     "as_of": "undated page; verified live 2026-12-03",
-     "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes",
-     "short": "RepairSnap Camry guide, undated, checked 12/3/2026"
-    }
-   ]
-  }
- ],
- "amount_in_question": 4687.02,
+ "risk_score": 0,
+ "level": "LOW",
+ "flags": [],
+ "amount_in_question": 0,
  "estimate_total": 21558.32,
  "loss_of_use_total": 0,
- "summary": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 65 of 100, HIGH. 4 flags: parts priced above benchmark. About $4,687 of the $21,558 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
- "action": "Refer to human adjuster review.",
- "audio_url": "/static/audio/DEMO-003-5be51ef6.mp3",
+ "summary": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 0 of 100, LOW. No flags. 4 part lines not price-checked: there is no published price range for this vehicle class, so nothing is flagged. Recommend standard processing, with human adjuster sign-off.",
+ "action": "Standard processing - human sign-off.",
+ "audio_url": null,
  "modes": {
   "extraction": "fallback: structured fixture",
-  "benchmarks": "fallback: cached benchmark URLs",
-  "voice": "live ElevenLabs"
+  "benchmarks": "n/a (no benchmark lookups needed)",
+  "voice": "fallback: browser speech"
  },
  "extract_model": "fixture-parser (fallback)",
  "run_mode": "cached",
- "generated_at": "2026-12-03 18:22:20 EST",
+ "generated_at": "2026-12-03 19:50:44 EST",
+ "not_checked": [
+  {
+   "item": "Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)",
+   "part_price": 1540.34,
+   "reason": "No published price range for this vehicle class (Volvo). The $300-$600 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag."
+  },
+  {
+   "item": "LT Headlamp assy code JB0B - replace (OEM)",
+   "part_price": 2984.68,
+   "reason": "No published price range for this vehicle class (Volvo). The $350-$700 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag."
+  },
+  {
+   "item": "LKQ RT Headlamp assy code JB0B +25% - replace",
+   "part_price": 1875.0,
+   "reason": "No published price range for this vehicle class (Volvo). The $350-$700 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag."
+  },
+  {
+   "item": "A/M CAPA LT Fender (ALU) - replace + refinish",
+   "part_price": 737.0,
+   "reason": "No published price range for this vehicle class (Volvo). The $150-$450 range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag."
+  }
+ ],
+ "rules_version": "v2",
  "determinism": {
   "deterministic": true,
   "input_sha256": "e3634b330b1b0f68",
-  "result_sha256": "49d47506fa866931",
+  "result_sha256": "1d14cdecb0972e61",
   "note": "Same claim packet in -> same flags and risk score out. Rules and scoring are plain Python: no LLM, no randomness, no clock. Trace IDs and timestamps change per run; the result hash does not."
  },
  "provenance": {
   "claim_data": "ANONYMIZED REAL FLEET CLAIMS: estimate lines, labor hours, rental days, daily rates and loss-of-use amounts come from real Rothschild Rentals claim files. Names, VINs, plates, claim/policy numbers, addresses and phones were replaced with fakes; carriers shown as Carrier A-D.",
-  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes.",
-  "sources_used": [
-   {
-    "title": "RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)",
-    "url": "https://repairsnap.ai/repair-costs/toyota-camry/",
-    "as_of": "undated page; verified live 2026-12-03",
-    "kind": "aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"
-   },
-   {
-    "title": "CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)",
-    "url": "https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/",
-    "as_of": "page updated 2024-11-28",
-    "kind": "AFTERMARKET parts floor, not an OEM price; 2 years old"
-   }
-  ]
+  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real. The part price ranges come from Toyota Camry guides; rules v2 applies them to mainstream makes only and does not price-check other makes. Checked against the real outcome on four claims; that is a test set, not a measured error rate.",
+  "sources_used": []
  },
  "prism": {
   "status": "not sent (set PRISM_KEY + PRISM_PROJECT_ID)",
   "payload": {
    "trace": {
-    "trace_id": "audit-DEMO-003-b36b7556",
+    "trace_id": "audit-DEMO-003-8a00171f",
     "project_id": "<PRISM_PROJECT_ID>",
     "model": "fixture-parser (fallback)",
     "agent_id": "rental-claim-auditor",
     "agent_name": "Rental Damage Claim Auditor",
-    "session_id": "demo-DEMO-003",
+    "session_id": "after-fix-DEMO-003",
     "input_messages": [
      {
       "role": "user",
       "content": "CLAIM DEMO-003. Vehicle: 2021 Volvo XC90 T5 Momentum, fleet unit S-187 (anonymized). Carrier C. Point of impact: left front. Days to repair (appraiser): 12. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: left-front impact; bumper cover, absorber, impact bar and related hardware damaged; left headlight: left headlamp assembly damaged; right headlight: right headlamp assembly replaced on the estimate; grille: front grille damaged; radiator support: upper tie bar and air guides damaged; ac condenser: condenser replaced; cooling: radiator and intercooler damaged; hood: aluminum hood damaged; left front fender: left fender, liner, mount panel and flare damaged; right front fender: right fender blended; liner and flare R&I; left front structure: left rail end replaced; outer rail repaired; left front door: left outer door panel repaired and refinished; electrical: low-note horn replaced; pillars and rocker: left uniside blended; rocker and windshield-pillar trim R&I; cowl: cowl grille R&I; windshield: windshield repaired; washer pump replaced; left front wheel: left front alloy wheel and tire replaced. ESTIMATE (labor $54/hr): Front bumper - overhaul + park-sensor and headlamp-washer add + 6 hr; Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) $1,540.34; Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets $2,965.22 + 3.7 hr; LT Headlamp assy code JB0B - replace (OEM) $2,984.68 + 0.4 hr; Aim headlamps + 0.5 hr; LT headlamp washer, hose and fog lamp - replace $271.37 + 0.4 hr; LKQ RT Headlamp assy code JB0B +25% - replace $1,875.00 + 0.4 hr; Front grille w/o camera + clips - replace (OEM) $634.08; Upper tie bar, guides, baffles and deflectors - replace + refinish $569.85 + 1.2 hr; A/M condenser + frame + A/C service 1234yf +25% $652.19; A/M radiator + intercooler and hardware - replace; fan R&I $1,011.10 + 5.7 hr; A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges $2,967.62 + 9 hr; A/M CAPA LT Fender (ALU) - replace + refinish $737.00 + 5.9 hr; LT fender mount panel, liner, trim, filler and flare - replace/R&I $452.89 + 1.5 hr; RT fender blend + liner and flare R&I + 2.1 hr; LT rail end - replace; LT outer rail - repair + refinish $291.79 + 2.1 hr; LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I + 6.8 hr; Low-note horn - replace $80.39 + 0.2 hr; LT uniside blend; rocker moldings and windshield-pillar trim $95.59 + 2.3 hr; Cowl grille R&I + 0.7 hr; Windshield repair + lamp-washer pump and AC label $120.52 + 0.6 hr; LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance $451.74 + 0.4 hr; Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets $89.95 + 6.6 hr; Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc. $602.60 + 2.1 hr. LOSS OF USE: none claimed on this file. Estimate total $23,471.08 incl. 8.875% tax; net $22,471.08 after $1,000 deductible. Labor 39.5 body + 19.1 paint hrs."
      }
     ],
-    "output_message": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 65 of 100, HIGH. 4 flags: parts priced above benchmark. About $4,687 of the $21,558 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
-    "latency_ms": 827,
+    "output_message": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 0 of 100, LOW. No flags. 4 part lines not price-checked: there is no published price range for this vehicle class, so nothing is flagged. Recommend standard processing, with human adjuster sign-off.",
+    "latency_ms": 0,
     "metadata": {
      "claim_id": "DEMO-003",
-     "risk_score": 65,
-     "flags": 4,
-     "decision": "REFER_TO_HUMAN",
+     "rules_version": "v2",
+     "run": "after fix",
+     "risk_score": 0,
+     "flags": 0,
+     "decision": "STANDARD_PROCESSING",
      "mode": "cached",
      "deterministic": true,
      "input_sha256": "e3634b330b1b0f68",
-     "result_sha256": "49d47506fa866931"
+     "result_sha256": "1d14cdecb0972e61"
     }
    },
    "spans": {
-    "trace_id": "audit-DEMO-003-b36b7556",
+    "trace_id": "audit-DEMO-003-8a00171f",
     "project_id": "<PRISM_PROJECT_ID>",
-    "session_id": "demo-DEMO-003",
+    "session_id": "after-fix-DEMO-003",
     "spans": [
      {
-      "span_id": "a6f6f1240e824c9d",
+      "span_id": "f503c0551382432f",
       "name": "llm_extract",
       "span_type": "llm",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "CLAIM DEMO-003. Vehicle: 2021 Volvo XC90 T5 Momentum, fleet unit S-187 (anonymized). Carrier C. Point of impact: left front. Days to repair (appraiser): 12. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: left-front impact; bumper cover, absorber, impact bar and related hardware damaged; left headlight: left headlamp assembly damaged; right headlight: right headlamp assembly replaced on the estimate; grille: front grille damaged; radiator support: upper tie bar and air guides damaged; ac condenser: condenser replaced; cooling: radiator and intercooler damaged; hood: aluminum hood damaged; left front fender: left fender, liner, mount panel and flare damaged; right front fender: right fender blended; liner and flare R&I; left front structure: left rail end replaced; outer rail repaired; left front door: left outer door panel repaired and refinished; electrical: low-note horn replaced; pillars and rocker: left uniside blended; rocker and windshield-pillar trim R&I; cowl: cowl grille R&I; windshield: windshield repaired; washer pump replaced; left front wheel: left front alloy wheel and tire replaced. ESTIMATE (labor $54/hr): Front bumper - overhaul + park-sensor and headlamp-washer add + 6 hr; Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) $1,540.34; Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets $2,965.22 + 3.7 hr; LT Headlamp assy code JB0B - replace (OEM) $2,984.68 + 0.4 hr; Aim headlamps + 0.5 hr; LT headlamp washer, hose and fog lamp - replace $271.37 + 0.4 hr; LKQ RT Headlamp assy code JB0B +25% - replace $1,875.00 + 0.4 hr; Front grille w/o camera + clips - replace (OEM) $634.08; Upper tie bar, guides, baffles and deflectors - replace + refinish $569.85 + 1.2 hr; A/M condenser + frame + A/C service 1234yf +25% $652.19; A/M radiator + intercooler and hardware - replace; fan R&I $1,011.10 + 5.7 hr; A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges $2,967.62 + 9 hr; A/M CAPA LT Fender (ALU) - replace + refinish $737.00 + 5.9 hr; LT fender mount panel, liner, trim, filler and flare - replace/R&I $452.89 + 1.5 hr; RT fender blend + liner and flare R&I + 2.1 hr; LT rail end - replace; LT outer rail - repair + refinish $291.79 + 2.1 hr; LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I + 6.8 hr; Low-note horn - replace $80.39 + 0.2 hr; LT uniside blend; rocker moldings and windshield-pillar trim $95.59 + 2.3 hr; Cowl grille R&I + 0.7 hr; Windshield repair + lamp-washer pump and AC label $120.52 + 0.6 hr; LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance $451.74 + 0.4 hr; Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets $89.95 + 6.6 hr; Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc. $602.60 + 2.1 hr. LOSS OF USE: none claimed on this file. Estimate total $23,471.08 incl. 8.875% tax; net $22,471.08 after $1,000 deductible. Labor 39.5 body + 19.1 paint hrs.",
       "output_text": "{\"vehicle\": \"2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake)\", \"pickup_inspection\": [], \"return_inspection\": [{\"area\": \"front bumper\", \"note\": \"left-front impact; bumper cover, absorber, impact bar and related hardware damaged\"}, {\"area\": \"left headlight\", \"note\": \"left headlamp assembly damaged\"}, {\"area\": \"right headlight\", \"note\": \"right headlamp assembly replaced on the estimate\"}, {\"area\": \"grille\", \"note\": \"front grille damaged\"}, {\"area\": \"radiator support\", \"note\": \"upper tie bar and air guides damaged\"}, {\"area\": \"ac condenser\", \"note\": \"condenser replaced\"}, {\"area\": \"cooling\", \"note\": \"radiator and intercooler damaged\"}, {\"area\": \"hood\", \"note\": \"aluminum hood damaged\"}, {\"area\": \"left front fender\", \"note\": \"left fender, liner, mount panel and flare damaged\"}, {\"area\": \"right front fender\", \"note\": \"right fender blended; liner and flare R&I\"}, {\"area\": \"left front structure\", \"note\": \"left rail end replaced; outer rail repaired\"}, {\"area\": \"left front door\", \"note\": \"left outer door panel repaired and refinished\"}, {\"area\": \"electrical\", \"note\": \"low-note horn replaced\"}, {\"area\": \"pillars and rocker\", \"note\": \"left uniside blended; rocker and windshield-pillar trim R&I\"}, {\"area\": \"cowl\", \"note\": \"cowl grille R&I\"}, {\"area\": \"windshield\", \"note\": \"windshield repaired; washer pump replaced\"}, {\"area\": \"left front wheel\", \"note\": \"left front alloy wheel and tire replaced\"}], \"estimate\": {\"shop\": \"Carrier-assigned appraiser C (CCC-format preliminary estimate)\", \"labor_rate\": 54, \"line_items\": [{\"desc\": \"Front bumper - overhaul + park-sensor and headlamp-washer add\", \"area\": \"front bumper\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 6.0}, {\"desc\": \"Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)\", \"area\": \"front bumper\", \"part_key\": \"bumper_cover\", \"part_price\": 1540.34, \"labor_hours\": 0}, {\"desc\": \"Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets\", \"area\": \"front bumper\", \"part_key\": \"other\", \"part_price\": 2965.22, \"labor_hours\": 3.7}, {\"desc\": \"LT Headlamp assy code JB0B - replace (OEM)\", \"area\": \"left headlight\", \"part_key\": \"headlight\", \"part_price\": 2984.68, \"labor_hours\": 0.4}, {\"desc\": \"Aim headlamps\", \"area\": \"left headlight\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.5}, {\"desc\": \"LT headlamp washer, hose and fog lamp - replace\", \"area\": \"left headlight\", \"part_key\": \"other\", \"part_price\": 271.37, \"labor_hours\": 0.4}, {\"desc\": \"LKQ RT Headlamp assy code JB0B +25% - replace\", \"area\": \"right headlight\", \"part_key\": \"headlight\", \"part_price\": 1875.0, \"labor_hours\": 0.4}, {\"desc\": \"Front grille w/o camera + clips - replace (OEM)\", \"area\": \"grille\", \"part_key\": \"other\", \"part_price\": 634.08, \"labor_hours\": 0}, {\"desc\": \"Upper tie bar, guides, baffles and deflectors - replace + refinish\", \"area\": \"radiator support\", \"part_key\": \"other\", \"part_price\": 569.85, \"labor_hours\": 1.2}, {\"desc\": \"A/M condenser + frame + A/C service 1234yf +25%\", \"area\": \"ac condenser\", \"part_key\": \"other\", \"part_price\": 652.19, \"labor_hours\": 0}, {\"desc\": \"A/M radiator + intercooler and hardware - replace; fan R&I\", \"area\": \"cooling\", \"part_key\": \"other\", \"part_price\": 1011.1, \"labor_hours\": 5.7}, {\"desc\": \"A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges\", \"area\": \"hood\", \"part_key\": \"other\", \"part_price\": 2967.62, \"labor_hours\": 9.0}, {\"desc\": \"A/M CAPA LT Fender (ALU) - replace + refinish\", \"area\": \"left front fender\", \"part_key\": \"fender\", \"part_price\": 737.0, \"labor_hours\": 5.9}, {\"desc\": \"LT fender mount panel, liner, trim, filler and flare - replace/R&I\", \"area\": \"left front fender\", \"part_key\": \"other\", \"part_price\": 452.89, \"labor_hours\": 1.5}, {\"desc\": \"RT fender blend + liner and flare R&I\", \"area\": \"right front fender\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 2.1}, {\"desc\": \"LT rail end - replace; LT outer rail - repair + refinish\", \"area\": \"left front",
@@ -180,102 +102,69 @@
       "model": "fixture-parser (fallback)"
      },
      {
-      "span_id": "0baccebc218349fa",
+      "span_id": "a1e1f051fd984b1a",
       "name": "rule:pre_existing_damage",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"pickup_areas\": []}",
       "output_text": "no match",
       "status": "ok"
      },
      {
-      "span_id": "5cfb3eb195ef4b3b",
+      "span_id": "5133b9241afb48d2",
       "name": "rule:padding",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"line_items\": 24, \"labor_rate\": 54}",
-      "output_text": "[{\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)\", \"amount\": 940.3399999999999, \"evidence\": \"Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) priced $1,540 vs. benchmark $300-$600 OEM (2.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"bumper_cover\"}, {\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"LT Headlamp assy code JB0B - replace (OEM)\", \"amount\": 2284.68, \"evidence\": \"LT Headlamp assy code JB0B - replace (OEM) priced $2,985 vs. benchmark $350-$700 OEM (4.3x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"headlight\"}, {\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"LKQ RT Headlamp assy code JB0B +25% - replace\", \"amount\": 1175.0, \"evidence\": \"LKQ RT Headlamp assy code JB0B +25% - replace priced $1,875 vs. benchmark $350-$700 OEM (2.7x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"headlight\"}, {\"rule\": \"price_above_benchmark\", \"severity\": 15, \"item\": \"A/M CAPA LT Fender (ALU) - replace + refinish\", \"amount\": 287.0, \"evidence\": \"A/M CAPA LT Fender (ALU) - replace + refinish priced $737 vs. benchmark $150-$450 (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].\", \"bench_key\": \"fender\"}]",
+      "output_text": "no match",
       "status": "ok"
      },
      {
-      "span_id": "0fc2bde43af14b4d",
-      "name": "benchmark_lookup:bumper_cover",
-      "span_type": "tool",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "span_id": "9edffdcbaafb44bb",
+      "name": "rule:benchmark_scope",
+      "span_type": "rule",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
-      "input_text": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake) Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) replacement part price OEM",
-      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}, {\"title\": \"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)\", \"url\": \"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/\", \"as_of\": \"page updated 2024-11-28\", \"kind\": \"AFTERMARKET parts floor, not an OEM price; 2 years old\", \"short\": \"CarParts.com, updated 11/2024\"}]",
+      "input_text": "{\"vehicle\": \"2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake)\", \"benchmark\": \"Toyota Camry guide ranges - applied to mainstream makes only\"}",
+      "output_text": "[{\"item\": \"Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)\", \"part_price\": 1540.34, \"reason\": \"No published price range for this vehicle class (Volvo). The $300-$600 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.\"}, {\"item\": \"LT Headlamp assy code JB0B - replace (OEM)\", \"part_price\": 2984.68, \"reason\": \"No published price range for this vehicle class (Volvo). The $350-$700 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.\"}, {\"item\": \"LKQ RT Headlamp assy code JB0B +25% - replace\", \"part_price\": 1875.0, \"reason\": \"No published price range for this vehicle class (Volvo). The $350-$700 OEM range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.\"}, {\"item\": \"A/M CAPA LT Fender (ALU) - replace + refinish\", \"part_price\": 737.0, \"reason\": \"No published price range for this vehicle class (Volvo). The $150-$450 range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.\"}]",
       "status": "ok"
      },
      {
-      "span_id": "3f215026550a4f3b",
-      "name": "benchmark_lookup:headlight",
-      "span_type": "tool",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
-      "duration_ms": 0,
-      "input_text": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake) LT Headlamp assy code JB0B - replace (OEM) replacement part price OEM",
-      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}, {\"title\": \"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)\", \"url\": \"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/\", \"as_of\": \"page updated 2024-11-28\", \"kind\": \"AFTERMARKET parts floor, not an OEM price; 2 years old\", \"short\": \"CarParts.com, updated 11/2024\"}]",
-      "status": "ok"
-     },
-     {
-      "span_id": "cb3655c2ecca4b84",
-      "name": "benchmark_lookup:headlight",
-      "span_type": "tool",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
-      "duration_ms": 0,
-      "input_text": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake) LKQ RT Headlamp assy code JB0B +25% - replace replacement part price OEM",
-      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}, {\"title\": \"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)\", \"url\": \"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/\", \"as_of\": \"page updated 2024-11-28\", \"kind\": \"AFTERMARKET parts floor, not an OEM price; 2 years old\", \"short\": \"CarParts.com, updated 11/2024\"}]",
-      "status": "ok"
-     },
-     {
-      "span_id": "23bdc060d47145db",
-      "name": "benchmark_lookup:fender",
-      "span_type": "tool",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
-      "duration_ms": 0,
-      "input_text": "2021 Volvo XC90 T5 Momentum (fleet unit #S-187, VIN YV4A22PK0M1847206 - fake) A/M CAPA LT Fender (ALU) - replace + refinish replacement part price OEM",
-      "output_text": "[{\"title\": \"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)\", \"url\": \"https://repairsnap.ai/repair-costs/toyota-camry/\", \"as_of\": \"undated page; verified live 2026-12-03\", \"kind\": \"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes\", \"short\": \"RepairSnap Camry guide, undated, checked 12/3/2026\"}]",
-      "status": "ok"
-     },
-     {
-      "span_id": "0f4d46b3288c458c",
+      "span_id": "d8b0aa76d241471b",
       "name": "rule:loss_of_use",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"labor_hours\": 58.6, \"repair_days\": 14.65, \"allowed_days\": 24, \"claimed_days\": 0}",
       "output_text": "within formula",
       "status": "ok"
      },
      {
-      "span_id": "ad2f8d2e6ba14e7b",
+      "span_id": "52906a6f5a434c0c",
       "name": "decision",
       "span_type": "decision",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:19Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
-      "input_text": "{\"flags\": 4, \"score\": 65}",
-      "output_text": "{\"risk_score\": 65, \"level\": \"HIGH\", \"action\": \"REFER_TO_HUMAN_ADJUSTER\", \"auto_deny\": false}",
+      "input_text": "{\"flags\": 0, \"score\": 0}",
+      "output_text": "{\"risk_score\": 0, \"level\": \"LOW\", \"action\": \"STANDARD_PROCESSING_HUMAN_SIGNOFF\", \"auto_deny\": false}",
       "status": "ok"
      },
      {
-      "span_id": "bf21c274966e43ad",
+      "span_id": "87bb55623eb14ad6",
       "name": "elevenlabs_tts",
       "span_type": "tool",
-      "start_time": "2026-12-03T23:22:19Z",
-      "end_time": "2026-12-03T23:22:20Z",
-      "duration_ms": 826,
-      "input_text": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 65 of 100, HIGH. 4 flags: parts priced above benchmark. About $4,687 of the $21,558 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.",
-      "output_text": "/static/audio/DEMO-003-5be51ef6.mp3",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
+      "duration_ms": 0,
+      "input_text": "Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 0 of 100, LOW. No flags. 4 part lines not price-checked: there is no published price range for this vehicle class, so nothing is flagged. Recommend standard processing, with human adjuster sign-off.",
+      "output_text": "no key",
       "status": "ok"
      }
     ]

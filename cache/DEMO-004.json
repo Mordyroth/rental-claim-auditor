@@ -10,15 +10,17 @@
  "loss_of_use_total": 857.8699999999999,
  "summary": "Claim DEMO-004, 2018 Chevrolet Malibu 1LT. Risk score 0 of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.",
  "action": "Standard processing - human sign-off.",
- "audio_url": "/static/audio/DEMO-004-a3569658.mp3",
+ "audio_url": null,
  "modes": {
   "extraction": "fallback: structured fixture",
   "benchmarks": "n/a (no benchmark lookups needed)",
-  "voice": "live ElevenLabs"
+  "voice": "fallback: browser speech"
  },
  "extract_model": "fixture-parser (fallback)",
  "run_mode": "cached",
- "generated_at": "2026-12-03 18:22:20 EST",
+ "generated_at": "2026-12-03 19:50:44 EST",
+ "not_checked": [],
+ "rules_version": "v2",
  "determinism": {
   "deterministic": true,
   "input_sha256": "b8d19b2d907b4489",
@@ -27,19 +29,19 @@
  },
  "provenance": {
   "claim_data": "ANONYMIZED REAL FLEET CLAIMS: estimate lines, labor hours, rental days, daily rates and loss-of-use amounts come from real Rothschild Rentals claim files. Names, VINs, plates, claim/policy numbers, addresses and phones were replaced with fakes; carriers shown as Carrier A-D.",
-  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real; the Camry price ranges are applied to every vehicle in the demo set (Corolla, Voyager, XC90, Malibu). Not validated against adjuster outcomes.",
+  "benchmarks": "Hard-coded thresholds in auditor.py (fair OEM range high end x1.5; NABR body rate x1.35; loss-of-use formula x1.25). Cited pages are real. The part price ranges come from Toyota Camry guides; rules v2 applies them to mainstream makes only and does not price-check other makes. Checked against the real outcome on four claims; that is a test set, not a measured error rate.",
   "sources_used": []
  },
  "prism": {
   "status": "not sent (set PRISM_KEY + PRISM_PROJECT_ID)",
   "payload": {
    "trace": {
-    "trace_id": "audit-DEMO-004-ed9a119a",
+    "trace_id": "audit-DEMO-004-fcd62d7e",
     "project_id": "<PRISM_PROJECT_ID>",
     "model": "fixture-parser (fallback)",
     "agent_id": "rental-claim-auditor",
     "agent_name": "Rental Damage Claim Auditor",
-    "session_id": "demo-DEMO-004",
+    "session_id": "after-fix-DEMO-004",
     "input_messages": [
      {
       "role": "user",
@@ -50,6 +52,8 @@
     "latency_ms": 0,
     "metadata": {
      "claim_id": "DEMO-004",
+     "rules_version": "v2",
+     "run": "after fix",
      "risk_score": 0,
      "flags": 0,
      "decision": "STANDARD_PROCESSING",
@@ -60,16 +64,16 @@
     }
    },
    "spans": {
-    "trace_id": "audit-DEMO-004-ed9a119a",
+    "trace_id": "audit-DEMO-004-fcd62d7e",
     "project_id": "<PRISM_PROJECT_ID>",
-    "session_id": "demo-DEMO-004",
+    "session_id": "after-fix-DEMO-004",
     "spans": [
      {
-      "span_id": "d5e51211ef224c4b",
+      "span_id": "d9a8e1c450114b87",
       "name": "llm_extract",
       "span_type": "llm",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "CLAIM DEMO-004. Vehicle: 2018 Chevrolet Malibu 1LT, fleet unit K-311 (anonymized). Carrier D. Point of impact: left front corner; secondary right side; supplement adds left rear. PICKUP INSPECTION: no prior damage noted (appraiser: none visible). APPRAISER DAMAGE NOTES: front bumper: left front corner impact; front lamps: R&I and check only; hood: blend only; right front fender: dent, repair; left front fender: dent, repair; right front door mirror: mirror broken; right front mirror cover: cover broken; right front door: frame molding R&I; left rear door: dent, repair; left quarter panel: side body damage, repair; left quarter glass: R&I for repair; rear bumper: cover damage, repair. ESTIMATE (labor $55/hr): Front bumper cover (OEM, new) - replace + overhaul $679.45 + 3.4 hr; Front bumper cover - refinish + 3 hr; Front collision-avoidance calibration (sublet) $275.00; Headlamps check/adjust + R&I front combination lamps + 1 hr; Hood - R&I + 0.6 hr; Hood - blend + 1.1 hr; RT fender - repair + 1 hr; RT fender - refinish + 2 hr; LT fender - repair + 1 hr; LT fender - refinish + 1.8 hr; RT front door mirror - replace (S1) $358.02 + 0.5 hr; RT mirror cover - replace (S1) $62.00; RT mirror cover - refinish (S1) + 0.5 hr; RT front upper door frame molding - R&I (S1) + 0.2 hr; LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1) + 3.7 hr; LT rear door - refinish (S1) + 1.8 hr; LT side body panel - repair + R&I trim, rear seat (S1) + 4.2 hr; LT quarter panel - refinish (S1) + 1.6 hr; LT quarter glass - R&I + adhesive (S1) $25.00 + 2 hr; Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1) + 6.3 hr; Rear bumper cover - refinish (S1) + 2.6 hr; Clear coat, tint, finish sand & buff, mask (refinish ops) $5.00 + 9.7 hr; Pre- and post-repair scans (mechanical) + 2 hr; Paint/materials $950 + detail, rust coating, hazmat, flex additive $107 $1,057.00; Mechanical labor rate difference (2.0 hr at $95 vs $55) $80.00. LOSS OF USE: 13 days at $65.99/day = $857.87. Estimate gross total $5,761.09 incl. 8.875% tax.",
       "output_text": "{\"vehicle\": \"2018 Chevrolet Malibu 1LT (fleet unit #K-311, VIN 1G1ZB5AT0MF654235 - fake)\", \"pickup_inspection\": [], \"return_inspection\": [{\"area\": \"front bumper\", \"note\": \"left front corner impact\"}, {\"area\": \"front lamps\", \"note\": \"R&I and check only\"}, {\"area\": \"hood\", \"note\": \"blend only\"}, {\"area\": \"right front fender\", \"note\": \"dent, repair\"}, {\"area\": \"left front fender\", \"note\": \"dent, repair\"}, {\"area\": \"right front door mirror\", \"note\": \"mirror broken\"}, {\"area\": \"right front mirror cover\", \"note\": \"cover broken\"}, {\"area\": \"right front door\", \"note\": \"frame molding R&I\"}, {\"area\": \"left rear door\", \"note\": \"dent, repair\"}, {\"area\": \"left quarter panel\", \"note\": \"side body damage, repair\"}, {\"area\": \"left quarter glass\", \"note\": \"R&I for repair\"}, {\"area\": \"rear bumper\", \"note\": \"cover damage, repair\"}], \"estimate\": {\"shop\": \"Independent appraiser B (Mitchell-format estimate + Supplement 1)\", \"labor_rate\": 55, \"line_items\": [{\"desc\": \"Front bumper cover (OEM, new) - replace + overhaul\", \"area\": \"front bumper\", \"part_key\": \"bumper_cover\", \"part_price\": 679.45, \"labor_hours\": 3.4}, {\"desc\": \"Front bumper cover - refinish\", \"area\": \"front bumper\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 3.0}, {\"desc\": \"Front collision-avoidance calibration (sublet)\", \"area\": \"front bumper\", \"part_key\": \"adas_cal\", \"part_price\": 275.0, \"labor_hours\": 0}, {\"desc\": \"Headlamps check/adjust + R&I front combination lamps\", \"area\": \"front lamps\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 1.0}, {\"desc\": \"Hood - R&I\", \"area\": \"hood\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.6}, {\"desc\": \"Hood - blend\", \"area\": \"hood\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.1}, {\"desc\": \"RT fender - repair\", \"area\": \"right front fender\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 1.0}, {\"desc\": \"RT fender - refinish\", \"area\": \"right front fender\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 2.0}, {\"desc\": \"LT fender - repair\", \"area\": \"left front fender\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 1.0}, {\"desc\": \"LT fender - refinish\", \"area\": \"left front fender\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.8}, {\"desc\": \"RT front door mirror - replace (S1)\", \"area\": \"right front door mirror\", \"part_key\": \"other\", \"part_price\": 358.02, \"labor_hours\": 0.5}, {\"desc\": \"RT mirror cover - replace (S1)\", \"area\": \"right front mirror cover\", \"part_key\": \"other\", \"part_price\": 62.0, \"labor_hours\": 0}, {\"desc\": \"RT mirror cover - refinish (S1)\", \"area\": \"right front mirror cover\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 0.5}, {\"desc\": \"RT front upper door frame molding - R&I (S1)\", \"area\": \"right front door\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 0.2}, {\"desc\": \"LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1)\", \"area\": \"left rear door\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 3.7}, {\"desc\": \"LT rear door - refinish (S1)\", \"area\": \"left rear door\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.8}, {\"desc\": \"LT side body panel - repair + R&I trim, rear seat (S1)\", \"area\": \"left quarter panel\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 4.2}, {\"desc\": \"LT quarter panel - refinish (S1)\", \"area\": \"left quarter panel\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 1.6}, {\"desc\": \"LT quarter glass - R&I + adhesive (S1)\", \"area\": \"left quarter glass\", \"part_key\": \"other\", \"part_price\": 25.0, \"labor_hours\": 2.0}, {\"desc\": \"Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1)\", \"area\": \"rear bumper\", \"part_key\": \"repair\", \"part_price\": 0, \"labor_hours\": 6.3}, {\"desc\": \"Rear bumper cover - refinish (S1)\", \"area\": \"rear bumper\", \"part_key\": \"refinish\", \"part_price\": 0, \"labor_hours\": 2.6}, {\"desc\": \"Clear coat, tint, finish sand & buff, mask (refinish ops)\", \"area\": \"general\", \"part_key\": \"refinish\", \"part_price\": 5.0, \"labor_hours\": 9.7}, {\"desc\": \"Pre- and post-repa",
@@ -77,58 +81,58 @@
       "model": "fixture-parser (fallback)"
      },
      {
-      "span_id": "b08848f6571541b8",
+      "span_id": "c2b08263e0794c10",
       "name": "rule:pre_existing_damage",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"pickup_areas\": []}",
       "output_text": "no match",
       "status": "ok"
      },
      {
-      "span_id": "c548e5c347024bce",
+      "span_id": "b661be1271b248c0",
       "name": "rule:padding",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"line_items\": 25, \"labor_rate\": 55}",
       "output_text": "no match",
       "status": "ok"
      },
      {
-      "span_id": "90d2312ab0da4fc1",
+      "span_id": "da93c39fc46d4d33",
       "name": "rule:loss_of_use",
       "span_type": "rule",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"labor_hours\": 50.0, \"repair_days\": 12.5, \"allowed_days\": 21, \"claimed_days\": 13}",
       "output_text": "within formula",
       "status": "ok"
      },
      {
-      "span_id": "43fdc23b51634b27",
+      "span_id": "088f7dc9a3fa451c",
       "name": "decision",
       "span_type": "decision",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "{\"flags\": 0, \"score\": 0}",
       "output_text": "{\"risk_score\": 0, \"level\": \"LOW\", \"action\": \"STANDARD_PROCESSING_HUMAN_SIGNOFF\", \"auto_deny\": false}",
       "status": "ok"
      },
      {
-      "span_id": "cca5478696714637",
+      "span_id": "4c726a9d49fc4c27",
       "name": "elevenlabs_tts",
       "span_type": "tool",
-      "start_time": "2026-12-03T23:22:20Z",
-      "end_time": "2026-12-03T23:22:20Z",
+      "start_time": "2026-12-04T00:50:44Z",
+      "end_time": "2026-12-04T00:50:44Z",
       "duration_ms": 0,
       "input_text": "Claim DEMO-004, 2018 Chevrolet Malibu 1LT. Risk score 0 of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.",
-      "output_text": "/static/audio/DEMO-004-a3569658.mp3",
+      "output_text": "no key",
       "status": "ok"
      }
     ]
