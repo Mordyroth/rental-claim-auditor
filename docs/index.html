@@ -1,0 +1,414 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Rental Claim Auditor</title>
+<style>
+/* Layout: one phone-width column. A scorecard of four claims (score before -> after one fix) on top; the selected claim's evidence below. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --ink:#121a26; --muted:#566273; --line:#dce1e9; --chip:#edf0f5;
+  --accent:#0a5aa8; --accent-ink:#ffffff;
+  --high:#b3261e; --high-bg:#fbe9e7; --med:#8a5200; --med-bg:#fdf1d8; --low:#0d6e38; --low-bg:#e2f4e8;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d131b; --surface:#151d28; --ink:#e7ecf3; --muted:#98a5b6; --line:#263141; --chip:#1e2937;
+    --accent:#74b6ff; --accent-ink:#04203c;
+    --high:#ff8f80; --high-bg:#3b1613; --med:#ffc766; --med-bg:#392a09; --low:#62d996; --low-bg:#0f2d1c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d131b; --surface:#151d28; --ink:#e7ecf3; --muted:#98a5b6; --line:#263141; --chip:#1e2937;
+  --accent:#74b6ff; --accent-ink:#04203c;
+  --high:#ff8f80; --high-bg:#3b1613; --med:#ffc766; --med-bg:#392a09; --low:#62d996; --low-bg:#0f2d1c;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:14px}
+h2{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;text-align:left;width:100%;background:var(--surface);color:inherit;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.row[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.row:focus-visible,.btn:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rmain{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rname{font-weight:700}
+.rwhat,.rout{color:var(--muted);font-size:13px}
+.rout b{color:var(--ink);font-weight:600}
+.rscore{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.ba{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;line-height:1}
+.ba .arr{color:var(--muted);font-weight:400;font-size:16px}
+.HIGH{color:var(--high)}.MEDIUM{color:var(--med)}.LOW{color:var(--low)}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--chip);color:var(--ink)}
+.chip.good{background:var(--low-bg);color:var(--low)}
+.chip.fix{background:var(--med-bg);color:var(--med)}
+.chip.bad{background:var(--high-bg);color:var(--high)}
+.legend{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}
+.status{font-size:13px;color:var(--muted)}
+.status b{color:var(--low)}
+.status b.bad{color:var(--high)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--chip);padding:4px;border-radius:12px}
+.seg button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+#detail{display:flex;flex-direction:column;gap:14px;scroll-margin-top:8px}
+.score{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:16px;font-weight:700;margin-left:4px}
+.muted{color:var(--muted);font-size:13px}
+.flag{border-left:4px solid var(--high);background:var(--high-bg);border-radius:6px;padding:9px 11px;display:flex;flex-direction:column;gap:5px}
+.flag .fh{font-weight:700;color:var(--high)}
+.note{border-left:4px solid var(--low);background:var(--low-bg);border-radius:6px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.note .fh{font-weight:700;color:var(--low)}
+.outcome{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.outcome .oh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.action{border-radius:10px;padding:11px;font-weight:700;text-align:center;background:var(--med-bg);color:var(--med)}
+.action.ok{background:var(--low-bg);color:var(--low)}
+a{color:var(--accent);word-break:break-word}
+.hash{font-family:var(--mono);font-size:12.5px;word-break:break-all}
+details>summary{cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;font:11.5px/1.45 var(--mono);color:var(--muted);margin:6px 0 0;max-height:240px;overflow:auto}
+.span{border-left:2px solid var(--line);padding:3px 0 3px 9px;font-size:13px}
+.span .t{font-family:var(--mono);font-weight:700}
+audio{width:100%}
+.wi{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wi label{font-weight:600;flex:1 1 170px;min-width:0}
+.wi input{font:inherit;font-variant-numeric:tabular-nums;width:112px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.wi input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Rental Claim Auditor</h1>
+    <p class="sub">Checks a rental damage or loss-of-use claim before the insurer pays. It flags only what it can source, and it never denies. The adjuster decides.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-score">
+    <h2 id="h-score">Four real claims, before and after one fix</h2>
+    <div class="legend"><span>Tap a claim to see the evidence</span><span>score before → after</span></div>
+    <div class="rows" id="rows"></div>
+    <p class="muted"><b>The fix (rules v2):</b> a price range is applied only to the class of car it was published for. No price source, no flag.</p>
+    <p class="muted"><b>PRISM's verdict:</b> its automatic scoring flagged the Volvo's before run for review ("part prices for Volvo components are compared against Toyota Camry pricing data"). It flags none of the four after runs. Checked Dec 3, 7:31 PM.</p>
+    <div class="status" id="status" role="status">Running the audits on this device…</div>
+    <button class="btn" id="rerun" type="button">Re-run all 8 audits</button>
+  </section>
+
+  <section id="detail" aria-live="polite"></section>
+
+  <p class="muted">Real closed claims from one rental fleet. Names, VINs, plates, claim numbers and insurers were replaced. Four claims is a test set, not a measured error rate. Reading the packet into fields and looking up price sources are fixed inputs in this demo. The scoring is what runs.</p>
+</div>
+
+<script>
+// Rental claim auditor rules. JavaScript port of auditor.py (rules v1 and v2).
+// Pure functions: no network, no model call, no randomness, no clock in the result.
+const Engine = (function () {
+  const norm = a => (a || '').toLowerCase().replace(/[^a-z ]/g, '').trim();
+  const comma = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmt0 = x => comma(x.toFixed(0));
+  const fmtG = x => String(Number(x.toPrecision(6)));
+  const pyNum = (x, isF) => (!isF ? String(x) : (Number.isInteger(x) ? x.toFixed(1) : String(x)));
+  const round2 = x => Number(x.toFixed(2));
+  const title = s => s.replace(/[a-z]+/g, w => w[0].toUpperCase() + w.slice(1));
+  const pyStr = s => JSON.stringify(s).replace(/[\u007f-￿]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+  // Mirrors Python 3.12+ sum(): whole numbers first, then compensated float addition.
+  function pySum(items) {
+    let i = 0, acc = 0; const n = items.length;
+    while (i < n && !items[i][1]) { acc += items[i][0]; i++; }
+    if (i === n) return [acc, false];
+    let f = acc + items[i][0], c = 0; i++;
+    for (; i < n; i++) {
+      const x = items[i][0];
+      if (items[i][1]) { const t = f + x; c += Math.abs(f) >= Math.abs(x) ? (f - t) + x : (x - t) + f; f = t; }
+      else f += x;
+    }
+    if (c && isFinite(c)) f += c;
+    return [f, true];
+  }
+
+  function outOfScope(vehicle, premium) {
+    const v = (vehicle || '').toLowerCase().replace(/^\s*\d{4}\s+/, '');
+    for (const mk of premium) if (v.startsWith(mk)) return mk;
+    return null;
+  }
+
+  function audit(claim, V, T) {
+    const B = T.bench, S = T.short, LB = T.labor_bench, est = claim.estimate, lr = est.labor_rate, lrf = !!est.lrf;
+    const spans = [];
+    const span = (name, inp, out, t0) => spans.push({ name, ms: Math.max(0, now() - t0), inp, out });
+    const cost = li => [(li.part_price || 0) + (li.labor_hours || 0) * lr, !!(li.pf || li.hf || lrf)];
+    const notChecked = [];
+    let t0 = now();
+    span('read_packet', 'claim packet text', { vehicle: claim.vehicle, estimate_lines: est.line_items.length, labor_rate: lr, loss_of_use: { days: claim.loss_of_use.days_claimed, daily_rate: claim.loss_of_use.daily_rate }, mode: 'fixed input, no model call' }, t0);
+
+    // 1. Damage already on the pickup sheet
+    t0 = now();
+    const pick = new Map(); (claim.pickup_inspection || []).forEach(p => pick.set(norm(p.area), p.note));
+    const pre = [];
+    est.line_items.forEach(li => {
+      const a = norm(li.area);
+      if (pick.has(a) && a !== 'general') {
+        const [c, f] = cost(li);
+        pre.push({ rule: 'pre_existing_damage', severity: 25, item: li.desc, amount: round2(c), af: f, src: 'packet_pickup',
+          evidence: `Pickup inspection already noted "${pick.get(a)}" on the ${li.area}; estimate bills "${li.desc}" ($${fmt0(c)}).` });
+      }
+    });
+    span('rule:pre_existing_damage', { pickup_areas: [...pick.keys()] }, pre.length ? pre.map(f => f.item) : 'no match', t0);
+
+    // 2. Estimate lines: duplicates, unrelated areas, price and labor rate against published ranges
+    t0 = now();
+    const pad = [], seen = new Map(), dmg = new Set((claim.return_inspection || []).map(x => norm(x.area)));
+    const oos = V === 2 ? outOfScope(claim.vehicle, T.premium) : null;
+    est.line_items.forEach(li => {
+      const a = norm(li.area), pk = li.part_key, key = a + '\u0000' + pk;
+      const isDup = !['refinish', 'materials', 'repair', 'polish'].includes(pk) && seen.has(key);
+      if (isDup) {
+        const [c, f] = cost(li);
+        pad.push({ rule: 'duplicate_line_item', severity: 20, item: li.desc, amount: round2(c), af: f, src: 'packet_return',
+          evidence: `"${li.desc}" duplicates "${seen.get(key)}" - same part, same area billed twice ($${fmt0(c)}).` });
+      }
+      if (!seen.has(key)) seen.set(key, li.desc);
+      if (a !== 'general' && !dmg.has(a)) {
+        const [c, f] = cost(li);
+        pad.push({ rule: 'unrelated_item', severity: 15, item: li.desc, amount: round2(c), af: f, src: 'packet_return',
+          evidence: `"${li.desc}" is on the ${li.area}, but the return inspection only shows damage to: ${[...dmg].sort().join(', ')}.` });
+      }
+      const b = B[pk], p = li.part_price || 0;
+      if (b && !isDup && p > 1.5 * b.high) {
+        if (oos) {
+          notChecked.push({ item: li.desc, part_price: p, pf: !!li.pf,
+            reason: `No published price range for this vehicle class (${title(oos)}). The ${b.range} range is a Toyota Camry guide, so it is not applied. No sourced benchmark, no flag.` });
+        } else {
+          pad.push({ rule: 'price_above_benchmark', severity: 15, item: li.desc, amount: p - b.high, af: !!li.pf, src: pk,
+            evidence: `${li.desc} priced $${fmt0(p)} vs. benchmark ${b.range} (${(p / b.high).toFixed(1)}x the high end) [${b.short}].` });
+        }
+      }
+    });
+    const [hrs] = pySum(est.line_items.map(li => [li.labor_hours || 0, !!li.hf]));
+    if (lr > 1.35 * LB) {
+      pad.push({ rule: 'labor_rate_above_benchmark', severity: 10, item: 'Body labor rate', amount: round2((lr - LB) * hrs), af: true, src: 'labor',
+        evidence: `Labor billed at $${pyNum(lr, lrf)}/hr vs. $${LB.toFixed(0)}/hr national posted body rate; ${hrs.toFixed(1)} hrs = $${fmt0((lr - LB) * hrs)} over [${S.nabr}].` });
+    }
+    span('rule:estimate_lines', { line_items: est.line_items.length, labor_rate: lr }, pad.length ? pad.map(f => f.rule + ': ' + f.item) : 'no match', t0);
+    if (V === 2) span('rule:price_source_scope', { vehicle: claim.vehicle, price_ranges_published_for: 'Toyota Camry (mainstream makes)' },
+      notChecked.length ? notChecked.map(n => 'not price-checked: ' + n.item) : 'in scope', t0);
+
+    // 3. Rental days against repair labor hours
+    t0 = now();
+    const lou = claim.loss_of_use, louF = [];
+    const repairDays = hrs / 4.0, allowed = Math.ceil(repairDays + 2 * repairDays / 5 + 3), claimed = lou.days_claimed;
+    if (claimed > allowed * 1.25) {
+      const excess = claimed - allowed, amt = excess * lou.daily_rate;
+      louF.push({ rule: 'loss_of_use_exceeds_repair_time', severity: Math.min(65, 20 + Math.trunc(excess * 2)), item: 'Loss of use', amount: amt, af: !!(lou.dcf || lou.drf), src: 'lou',
+        evidence: `Length of rental vs documented repair cycle time: ${pyNum(claimed, !!lou.dcf)} days claimed, but ${fmtG(hrs)} labor hrs supports ~${allowed} days (hrs/4 + weekends + 3 admin). ${pyNum(excess, !!lou.dcf)} excess days x $${pyNum(lou.daily_rate, !!lou.drf)} = $${fmt0(amt)} [${S.purco}; ${S.mwl}].` });
+    }
+    span('rule:loss_of_use', { labor_hours: hrs, repair_days: round2(repairDays), allowed_days: allowed, claimed_days: claimed }, louF.length ? louF.map(f => f.evidence) : 'within formula', t0);
+
+    // 4. Score and decision
+    t0 = now();
+    const flags = pre.concat(pad, louF);
+    const score = Math.min(100, flags.reduce((s, f) => s + f.severity, 0) + (flags.length ? 5 : 0));
+    const level = score >= 60 ? 'HIGH' : score >= 25 ? 'MEDIUM' : 'LOW';
+    const [estTotal, estF] = pySum(est.line_items.map(cost));
+    const louTotal = lou.days_claimed * lou.daily_rate, billed = estTotal + louTotal, billedF = estF || !!(lou.dcf || lou.drf);
+    const [amtSum, sumF] = pySum(flags.map(f => [f.amount, f.af]));
+    const atIssue = Math.min(amtSum, billed), aiqF = amtSum <= billed ? sumF : billedF;
+    const aiq = aiqF ? round2(atIssue) : atIssue;
+    const names = { pre_existing_damage: 'pre-existing damage', duplicate_line_item: 'duplicate line item', unrelated_item: 'unrelated repair item',
+      price_above_benchmark: 'parts priced above benchmark', labor_rate_above_benchmark: 'labor rate above benchmark', loss_of_use_exceeds_repair_time: 'loss-of-use days exceed repair time' };
+    const cid = claim.claim_id, veh = claim.vehicle, n = flags.length, nc = notChecked.length;
+    let summary;
+    if (n) {
+      const top = [...new Set(flags.map(f => names[f.rule] || f.rule))].sort().join('; ');
+      summary = `Claim ${cid}, ${veh}. Risk score ${score} of 100, ${level}. ${n} flag${n !== 1 ? 's' : ''}: ${top}. About $${fmt0(atIssue)} of the $${fmt0(billed)} claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.`;
+    } else if (nc) {
+      summary = `Claim ${cid}, ${veh}. Risk score ${score} of 100, LOW. No flags. ${nc} part line${nc !== 1 ? 's' : ''} not price-checked: there is no published price range for this vehicle class, so nothing is flagged. Recommend standard processing, with human adjuster sign-off.`;
+    } else {
+      summary = `Claim ${cid}, ${veh}. Risk score ${score} of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.`;
+    }
+    const action = n ? 'Refer to human adjuster review.' : 'Standard processing - human sign-off.';
+    span('decision', { flags: n, score }, { risk_score: score, level, action: n ? 'REFER_TO_HUMAN_ADJUSTER' : 'STANDARD_PROCESSING_HUMAN_SIGNOFF', auto_deny: false }, t0);
+
+    // The exact bytes the Python engine hashes: json.dumps(core, sort_keys=True)
+    const core = '{"amount_in_question": ' + pyNum(aiq, aiqF) +
+      ', "flags": [' + flags.map(f => '[' + [pyStr(f.rule), pyStr(f.item), pyNum(f.amount, f.af), String(f.severity), pyStr(f.evidence)].join(', ') + ']').join(', ') + ']' +
+      ', "level": ' + pyStr(level) +
+      (nc ? ', "not_checked": [' + notChecked.map(x => '[' + [pyStr(x.item), pyNum(x.part_price, x.pf), pyStr(x.reason)].join(', ') + ']').join(', ') + ']' : '') +
+      ', "risk_score": ' + score + '}';
+    return { claim_id: cid, version: V, score, level, flags, notChecked, amount: aiq, billed, summary, action, core, spans };
+  }
+  return { audit };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+</script>
+<script>
+const D = {"claims":[{"claim_id":"DEMO-001","title":"Supplement adds two OEM headlamps above benchmark","vehicle":"2021 Toyota Corolla LE","raw_packet":"CLAIM DEMO-001. Vehicle: 2021 Toyota Corolla LE, fleet unit F-118 (anonymized). Carrier B. Point of impact: front. Days to repair (appraiser): 5. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: front impact, cover and absorber damaged; front grille: upper/lower grille and emblem broken; front distance sensor: radar sensor damaged; front bumper reinforcement: impact bar bent; right front fender: liner torn; right headlight: headlamp damaged; left headlight: headlamp damaged; radiator support: tie bar and right side support bent; ac condenser: condenser damaged; hood latch and horn: latch and horn damaged. ESTIMATE (labor $55/hr): Front bumper cover - replace (OEM) + overhaul $192.86 + 3.2 hr; Front bumper - refinish incl. clear coat + 4.2 hr; Front bumper retainers + upper absorber $84.59 + 0.1 hr; Upper grille + lower grille + emblem (S01) $491.90; Front distance sensor - replace + aim (S01) $595.02 + 1.9 hr; Front impact bar (ALU) - replace (S01) $218.29 + 0.4 hr; RT fender liner - replace $98.78 + 0.4 hr; RT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Aim headlamps (S01) + 0.5 hr; LT headlamp assy - replace (OEM, S01) $1,126.88 + 0.5 hr; Upper tie bar + RT side support - replace + refinish (S01) $275.59 + 3 hr; A/C condenser - replace + evacuate/recharge + refrigerant (S01) $436.99 + 2.4 hr; Hood latch + high-note horn - replace (S01) $146.27; Pre- and post-repair scans + 2 hr; Flex additive + add'l color tint $5.00 + 0.5 hr; Paint supplies (5.3 paint hr x $35) $185.50. LOSS OF USE: none claimed on this file. Estimate total $6,600.60 incl. 8.875% tax.","real_outcome":"Carrier negotiated the repair bill down by $1,100.60 and paid $5,500.00 of $6,600.60 (incl. tax).","shop":"Independent appraiser A (CCC-format estimate + Supplement 1)","pickup_inspection":[],"return_inspection":[{"area":"front bumper","note":"front impact, cover and absorber damaged"},{"area":"front grille","note":"upper/lower grille and emblem broken"},{"area":"front distance sensor","note":"radar sensor damaged"},{"area":"front bumper reinforcement","note":"impact bar bent"},{"area":"right front fender","note":"liner torn"},{"area":"right headlight","note":"headlamp damaged"},{"area":"left headlight","note":"headlamp damaged"},{"area":"radiator support","note":"tie bar and right side support bent"},{"area":"ac condenser","note":"condenser damaged"},{"area":"hood latch and horn","note":"latch and horn damaged"}],"estimate":{"labor_rate":55,"lrf":false,"line_items":[{"desc":"Front bumper cover - replace (OEM) + overhaul","area":"front bumper","part_key":"bumper_cover","part_price":192.86,"pf":true,"labor_hours":3.2,"hf":true},{"desc":"Front bumper - refinish incl. clear coat","area":"front bumper","part_key":"refinish","part_price":0,"pf":false,"labor_hours":4.2,"hf":true},{"desc":"Front bumper retainers + upper absorber","area":"front bumper","part_key":"other","part_price":84.59,"pf":true,"labor_hours":0.1,"hf":true},{"desc":"Upper grille + lower grille + emblem (S01)","area":"front grille","part_key":"other","part_price":491.9,"pf":true,"labor_hours":0,"hf":false},{"desc":"Front distance sensor - replace + aim (S01)","area":"front distance sensor","part_key":"other","part_price":595.02,"pf":true,"labor_hours":1.9,"hf":true},{"desc":"Front impact bar (ALU) - replace (S01)","area":"front bumper reinforcement","part_key":"other","part_price":218.29,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"RT fender liner - replace","area":"right front fender","part_key":"other","part_price":98.78,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"RT headlamp assy - replace (OEM, S01)","area":"right headlight","part_key":"headlight","part_price":1126.88,"pf":true,"labor_hours":0.5,"hf":true},{"desc":"Aim headlamps (S01)","area":"right headlight","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.5,"hf":true},{"desc":"LT headlamp assy - replace (OEM, S01)","area":"left headlight","part_key":"headlight","part_price":1126.88,"pf":true,"labor_hours":0.5,"hf":true},{"desc":"Upper tie bar + RT side support - replace + refinish (S01)","area":"radiator support","part_key":"other","part_price":275.59,"pf":true,"labor_hours":3.0,"hf":true},{"desc":"A/C condenser - replace + evacuate/recharge + refrigerant (S01)","area":"ac condenser","part_key":"other","part_price":436.99,"pf":true,"labor_hours":2.4,"hf":true},{"desc":"Hood latch + high-note horn - replace (S01)","area":"hood latch and horn","part_key":"other","part_price":146.27,"pf":true,"labor_hours":0,"hf":false},{"desc":"Pre- and post-repair scans","area":"general","part_key":"repair","part_price":0,"pf":false,"labor_hours":2.0,"hf":true},{"desc":"Flex additive + add'l color tint","area":"general","part_key":"materials","part_price":5.0,"pf":true,"labor_hours":0.5,"hf":true},{"desc":"Paint supplies (5.3 paint hr x $35)","area":"general","part_key":"materials","part_price":185.5,"pf":true,"labor_hours":0,"hf":false}]},"loss_of_use":{"days_claimed":0,"dcf":false,"daily_rate":0,"drf":false}},{"claim_id":"DEMO-002","title":"Loss-of-use days outrun the repair hours","vehicle":"2020 Chrysler Voyager LXI","raw_packet":"CLAIM DEMO-002. Vehicle: 2020 Chrysler Voyager LXI, fleet unit V-204 (anonymized). Carrier A. Point of impact: left front. Days to repair (appraiser): 9. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: cover damaged at left side, bracket broken; headlights: R&I and aim only; hood: blend only; left front fender: fender damaged, replace; left front door: outer panel and weatherstrip damaged. ESTIMATE (labor $55/hr): Front bumper cover - repair + 1.5 hr; Front bumper assy - overhaul + 3.9 hr; Front bumper - refinish incl. clear coat + 4.6 hr; LT side bracket - replace $7.55; License bracket - R&I + 0.2 hr; Headlamps - R&I + aim + 0.8 hr; Hood - R&I + 0.8 hr; Hood - blend + 1.5 hr; LT fender (OEM) - replace $339.00 + 2.4 hr; LT fender - refinish incl. clear coat + edging + 3.4 hr; LT fender liner - replace $90.90; LT front door outer panel - blend + 1.1 hr; LT door weatherstrip - replace $55.90 + 0.7 hr; LT front door - R&I trim, glass, mirror, moldings, handle, carrier + 5.4 hr; Pre- and post-repair scans + 2 hr; Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail $35.00 + 7.4 hr; Paint supplies (13.6 paint hr x $35) $476.00. LOSS OF USE: 25 days at $73.95/day = $1,848.75 (demand letter). Estimate total $3,231.25 incl. 8.875% tax.","real_outcome":"Carrier paid $4,094.64 total: the full $3,231.25 repair plus $863.39 loss of use, about $985 less than the $1,848.75 loss of use demanded.","shop":"Independent appraiser A (CCC-format estimate)","pickup_inspection":[],"return_inspection":[{"area":"front bumper","note":"cover damaged at left side, bracket broken"},{"area":"headlights","note":"R&I and aim only"},{"area":"hood","note":"blend only"},{"area":"left front fender","note":"fender damaged, replace"},{"area":"left front door","note":"outer panel and weatherstrip damaged"}],"estimate":{"labor_rate":55,"lrf":false,"line_items":[{"desc":"Front bumper cover - repair","area":"front bumper","part_key":"repair","part_price":0,"pf":false,"labor_hours":1.5,"hf":true},{"desc":"Front bumper assy - overhaul","area":"front bumper","part_key":"repair","part_price":0,"pf":false,"labor_hours":3.9,"hf":true},{"desc":"Front bumper - refinish incl. clear coat","area":"front bumper","part_key":"refinish","part_price":0,"pf":false,"labor_hours":4.6,"hf":true},{"desc":"LT side bracket - replace","area":"front bumper","part_key":"other","part_price":7.55,"pf":true,"labor_hours":0,"hf":false},{"desc":"License bracket - R&I","area":"front bumper","part_key":"polish","part_price":0,"pf":false,"labor_hours":0.2,"hf":true},{"desc":"Headlamps - R&I + aim","area":"headlights","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.8,"hf":true},{"desc":"Hood - R&I","area":"hood","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.8,"hf":true},{"desc":"Hood - blend","area":"hood","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.5,"hf":true},{"desc":"LT fender (OEM) - replace","area":"left front fender","part_key":"fender","part_price":339.0,"pf":true,"labor_hours":2.4,"hf":true},{"desc":"LT fender - refinish incl. clear coat + edging","area":"left front fender","part_key":"refinish","part_price":0,"pf":false,"labor_hours":3.4,"hf":true},{"desc":"LT fender liner - replace","area":"left front fender","part_key":"other","part_price":90.9,"pf":true,"labor_hours":0,"hf":false},{"desc":"LT front door outer panel - blend","area":"left front door","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.1,"hf":true},{"desc":"LT door weatherstrip - replace","area":"left front door","part_key":"other","part_price":55.9,"pf":true,"labor_hours":0.7,"hf":true},{"desc":"LT front door - R&I trim, glass, mirror, moldings, handle, carrier","area":"left front door","part_key":"repair","part_price":0,"pf":false,"labor_hours":5.4,"hf":true},{"desc":"Pre- and post-repair scans","area":"general","part_key":"repair","part_price":0,"pf":false,"labor_hours":2.0,"hf":true},{"desc":"Misc. ops: car covers, corrosion protection, flex additive, mask jamb, battery, reset, polish, tint, sand/buff, prime, trial fit, detail","area":"general","part_key":"materials","part_price":35.0,"pf":true,"labor_hours":7.4,"hf":true},{"desc":"Paint supplies (13.6 paint hr x $35)","area":"general","part_key":"materials","part_price":476.0,"pf":true,"labor_hours":0,"hf":false}]},"loss_of_use":{"days_claimed":25,"dcf":false,"daily_rate":73.95,"drf":true}},{"claim_id":"DEMO-003","title":"Four estimate lines sit above the published benchmark","vehicle":"2021 Volvo XC90 T5 Momentum","raw_packet":"CLAIM DEMO-003. Vehicle: 2021 Volvo XC90 T5 Momentum, fleet unit S-187 (anonymized). Carrier C. Point of impact: left front. Days to repair (appraiser): 12. PICKUP INSPECTION: no prior damage noted. APPRAISER DAMAGE NOTES: front bumper: left-front impact; bumper cover, absorber, impact bar and related hardware damaged; left headlight: left headlamp assembly damaged; right headlight: right headlamp assembly replaced on the estimate; grille: front grille damaged; radiator support: upper tie bar and air guides damaged; ac condenser: condenser replaced; cooling: radiator and intercooler damaged; hood: aluminum hood damaged; left front fender: left fender, liner, mount panel and flare damaged; right front fender: right fender blended; liner and flare R&I; left front structure: left rail end replaced; outer rail repaired; left front door: left outer door panel repaired and refinished; electrical: low-note horn replaced; pillars and rocker: left uniside blended; rocker and windshield-pillar trim R&I; cowl: cowl grille R&I; windshield: windshield repaired; washer pump replaced; left front wheel: left front alloy wheel and tire replaced. ESTIMATE (labor $54/hr): Front bumper - overhaul + park-sensor and headlamp-washer add + 6 hr; Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) $1,540.34; Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets $2,965.22 + 3.7 hr; LT Headlamp assy code JB0B - replace (OEM) $2,984.68 + 0.4 hr; Aim headlamps + 0.5 hr; LT headlamp washer, hose and fog lamp - replace $271.37 + 0.4 hr; LKQ RT Headlamp assy code JB0B +25% - replace $1,875.00 + 0.4 hr; Front grille w/o camera + clips - replace (OEM) $634.08; Upper tie bar, guides, baffles and deflectors - replace + refinish $569.85 + 1.2 hr; A/M condenser + frame + A/C service 1234yf +25% $652.19; A/M radiator + intercooler and hardware - replace; fan R&I $1,011.10 + 5.7 hr; A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges $2,967.62 + 9 hr; A/M CAPA LT Fender (ALU) - replace + refinish $737.00 + 5.9 hr; LT fender mount panel, liner, trim, filler and flare - replace/R&I $452.89 + 1.5 hr; RT fender blend + liner and flare R&I + 2.1 hr; LT rail end - replace; LT outer rail - repair + refinish $291.79 + 2.1 hr; LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I + 6.8 hr; Low-note horn - replace $80.39 + 0.2 hr; LT uniside blend; rocker moldings and windshield-pillar trim $95.59 + 2.3 hr; Cowl grille R&I + 0.7 hr; Windshield repair + lamp-washer pump and AC label $120.52 + 0.6 hr; LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance $451.74 + 0.4 hr; Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets $89.95 + 6.6 hr; Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc. $602.60 + 2.1 hr. LOSS OF USE: none claimed on this file. Estimate total $23,471.08 incl. 8.875% tax; net $22,471.08 after $1,000 deductible. Labor 39.5 body + 19.1 paint hrs.","real_outcome":"The carrier paid the net repair bill of $22,471.08 in full (after a $1,000 deductible). The four over-benchmark lines were not cut.","shop":"Carrier-assigned appraiser C (CCC-format preliminary estimate)","pickup_inspection":[],"return_inspection":[{"area":"front bumper","note":"left-front impact; bumper cover, absorber, impact bar and related hardware damaged"},{"area":"left headlight","note":"left headlamp assembly damaged"},{"area":"right headlight","note":"right headlamp assembly replaced on the estimate"},{"area":"grille","note":"front grille damaged"},{"area":"radiator support","note":"upper tie bar and air guides damaged"},{"area":"ac condenser","note":"condenser replaced"},{"area":"cooling","note":"radiator and intercooler damaged"},{"area":"hood","note":"aluminum hood damaged"},{"area":"left front fender","note":"left fender, liner, mount panel and flare damaged"},{"area":"right front fender","note":"right fender blended; liner and flare R&I"},{"area":"left front structure","note":"left rail end replaced; outer rail repaired"},{"area":"left front door","note":"left outer door panel repaired and refinished"},{"area":"electrical","note":"low-note horn replaced"},{"area":"pillars and rocker","note":"left uniside blended; rocker and windshield-pillar trim R&I"},{"area":"cowl","note":"cowl grille R&I"},{"area":"windshield","note":"windshield repaired; washer pump replaced"},{"area":"left front wheel","note":"left front alloy wheel and tire replaced"}],"estimate":{"labor_rate":54,"lrf":false,"line_items":[{"desc":"Front bumper - overhaul + park-sensor and headlamp-washer add","area":"front bumper","part_key":"repair","part_price":0,"pf":false,"labor_hours":6.0,"hf":true},{"desc":"Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM)","area":"front bumper","part_key":"bumper_cover","part_price":1540.34,"pf":true,"labor_hours":0,"hf":false},{"desc":"Front bumper lower panels, absorber, impact bar, harness, sensors, grilles, trim and brackets","area":"front bumper","part_key":"other","part_price":2965.22,"pf":true,"labor_hours":3.7,"hf":true},{"desc":"LT Headlamp assy code JB0B - replace (OEM)","area":"left headlight","part_key":"headlight","part_price":2984.68,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"Aim headlamps","area":"left headlight","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.5,"hf":true},{"desc":"LT headlamp washer, hose and fog lamp - replace","area":"left headlight","part_key":"other","part_price":271.37,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"LKQ RT Headlamp assy code JB0B +25% - replace","area":"right headlight","part_key":"headlight","part_price":1875.0,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"Front grille w/o camera + clips - replace (OEM)","area":"grille","part_key":"other","part_price":634.08,"pf":true,"labor_hours":0,"hf":false},{"desc":"Upper tie bar, guides, baffles and deflectors - replace + refinish","area":"radiator support","part_key":"other","part_price":569.85,"pf":true,"labor_hours":1.2,"hf":true},{"desc":"A/M condenser + frame + A/C service 1234yf +25%","area":"ac condenser","part_key":"other","part_price":652.19,"pf":true,"labor_hours":0,"hf":false},{"desc":"A/M radiator + intercooler and hardware - replace; fan R&I","area":"cooling","part_key":"other","part_price":1011.1,"pf":true,"labor_hours":5.7,"hf":true},{"desc":"A/M CAPA Hood (ALU) - replace + underside refinish, insulator, latches, struts and hinges","area":"hood","part_key":"other","part_price":2967.62,"pf":true,"labor_hours":9.0,"hf":true},{"desc":"A/M CAPA LT Fender (ALU) - replace + refinish","area":"left front fender","part_key":"fender","part_price":737.0,"pf":true,"labor_hours":5.9,"hf":true},{"desc":"LT fender mount panel, liner, trim, filler and flare - replace/R&I","area":"left front fender","part_key":"other","part_price":452.89,"pf":true,"labor_hours":1.5,"hf":true},{"desc":"RT fender blend + liner and flare R&I","area":"right front fender","part_key":"refinish","part_price":0,"pf":false,"labor_hours":2.1,"hf":true},{"desc":"LT rail end - replace; LT outer rail - repair + refinish","area":"left front structure","part_key":"other","part_price":291.79,"pf":true,"labor_hours":2.1,"hf":true},{"desc":"LT front door outer panel - repair + refinish; moldings, mirror, handle, trim R&I","area":"left front door","part_key":"repair","part_price":0,"pf":false,"labor_hours":6.8,"hf":true},{"desc":"Low-note horn - replace","area":"electrical","part_key":"other","part_price":80.39,"pf":true,"labor_hours":0.2,"hf":true},{"desc":"LT uniside blend; rocker moldings and windshield-pillar trim","area":"pillars and rocker","part_key":"other","part_price":95.59,"pf":true,"labor_hours":2.3,"hf":true},{"desc":"Cowl grille R&I","area":"cowl","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.7,"hf":true},{"desc":"Windshield repair + lamp-washer pump and AC label","area":"windshield","part_key":"other","part_price":120.52,"pf":true,"labor_hours":0.6,"hf":true},{"desc":"LT/Front alloy wheel + PIR 275/45R20 tire - replace; mount/balance","area":"left front wheel","part_key":"other","part_price":451.74,"pf":true,"labor_hours":0.4,"hf":true},{"desc":"Pre- and post-repair scans, set up & measure, unibody/pinch welds, alignment, resets","area":"general","part_key":"repair","part_price":89.95,"pf":true,"labor_hours":6.6,"hf":true},{"desc":"Paint supplies, color tint, denib, cover, antifreeze, corrosion, misc.","area":"general","part_key":"materials","part_price":602.6,"pf":true,"labor_hours":2.1,"hf":true}]},"loss_of_use":{"days_claimed":0,"dcf":false,"daily_rate":0,"drf":false}},{"claim_id":"DEMO-004","title":"Clean claim (control)","vehicle":"2018 Chevrolet Malibu 1LT","raw_packet":"CLAIM DEMO-004. Vehicle: 2018 Chevrolet Malibu 1LT, fleet unit K-311 (anonymized). Carrier D. Point of impact: left front corner; secondary right side; supplement adds left rear. PICKUP INSPECTION: no prior damage noted (appraiser: none visible). APPRAISER DAMAGE NOTES: front bumper: left front corner impact; front lamps: R&I and check only; hood: blend only; right front fender: dent, repair; left front fender: dent, repair; right front door mirror: mirror broken; right front mirror cover: cover broken; right front door: frame molding R&I; left rear door: dent, repair; left quarter panel: side body damage, repair; left quarter glass: R&I for repair; rear bumper: cover damage, repair. ESTIMATE (labor $55/hr): Front bumper cover (OEM, new) - replace + overhaul $679.45 + 3.4 hr; Front bumper cover - refinish + 3 hr; Front collision-avoidance calibration (sublet) $275.00; Headlamps check/adjust + R&I front combination lamps + 1 hr; Hood - R&I + 0.6 hr; Hood - blend + 1.1 hr; RT fender - repair + 1 hr; RT fender - refinish + 2 hr; LT fender - repair + 1 hr; LT fender - refinish + 1.8 hr; RT front door mirror - replace (S1) $358.02 + 0.5 hr; RT mirror cover - replace (S1) $62.00; RT mirror cover - refinish (S1) + 0.5 hr; RT front upper door frame molding - R&I (S1) + 0.2 hr; LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1) + 3.7 hr; LT rear door - refinish (S1) + 1.8 hr; LT side body panel - repair + R&I trim, rear seat (S1) + 4.2 hr; LT quarter panel - refinish (S1) + 1.6 hr; LT quarter glass - R&I + adhesive (S1) $25.00 + 2 hr; Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1) + 6.3 hr; Rear bumper cover - refinish (S1) + 2.6 hr; Clear coat, tint, finish sand & buff, mask (refinish ops) $5.00 + 9.7 hr; Pre- and post-repair scans (mechanical) + 2 hr; Paint/materials $950 + detail, rust coating, hazmat, flex additive $107 $1,057.00; Mechanical labor rate difference (2.0 hr at $95 vs $55) $80.00. LOSS OF USE: 13 days at $65.99/day = $857.87. Estimate gross total $5,761.09 incl. 8.875% tax.","real_outcome":"Loss of use 13 days x $65.99 = $857.87 against a 50-hour repair. No prior damage noted. Parts and labor within benchmark.","shop":"Independent appraiser B (Mitchell-format estimate + Supplement 1)","pickup_inspection":[],"return_inspection":[{"area":"front bumper","note":"left front corner impact"},{"area":"front lamps","note":"R&I and check only"},{"area":"hood","note":"blend only"},{"area":"right front fender","note":"dent, repair"},{"area":"left front fender","note":"dent, repair"},{"area":"right front door mirror","note":"mirror broken"},{"area":"right front mirror cover","note":"cover broken"},{"area":"right front door","note":"frame molding R&I"},{"area":"left rear door","note":"dent, repair"},{"area":"left quarter panel","note":"side body damage, repair"},{"area":"left quarter glass","note":"R&I for repair"},{"area":"rear bumper","note":"cover damage, repair"}],"estimate":{"labor_rate":55,"lrf":false,"line_items":[{"desc":"Front bumper cover (OEM, new) - replace + overhaul","area":"front bumper","part_key":"bumper_cover","part_price":679.45,"pf":true,"labor_hours":3.4,"hf":true},{"desc":"Front bumper cover - refinish","area":"front bumper","part_key":"refinish","part_price":0,"pf":false,"labor_hours":3.0,"hf":true},{"desc":"Front collision-avoidance calibration (sublet)","area":"front bumper","part_key":"adas_cal","part_price":275.0,"pf":true,"labor_hours":0,"hf":false},{"desc":"Headlamps check/adjust + R&I front combination lamps","area":"front lamps","part_key":"repair","part_price":0,"pf":false,"labor_hours":1.0,"hf":true},{"desc":"Hood - R&I","area":"hood","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.6,"hf":true},{"desc":"Hood - blend","area":"hood","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.1,"hf":true},{"desc":"RT fender - repair","area":"right front fender","part_key":"repair","part_price":0,"pf":false,"labor_hours":1.0,"hf":true},{"desc":"RT fender - refinish","area":"right front fender","part_key":"refinish","part_price":0,"pf":false,"labor_hours":2.0,"hf":true},{"desc":"LT fender - repair","area":"left front fender","part_key":"repair","part_price":0,"pf":false,"labor_hours":1.0,"hf":true},{"desc":"LT fender - refinish","area":"left front fender","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.8,"hf":true},{"desc":"RT front door mirror - replace (S1)","area":"right front door mirror","part_key":"other","part_price":358.02,"pf":true,"labor_hours":0.5,"hf":true},{"desc":"RT mirror cover - replace (S1)","area":"right front mirror cover","part_key":"other","part_price":62.0,"pf":true,"labor_hours":0,"hf":false},{"desc":"RT mirror cover - refinish (S1)","area":"right front mirror cover","part_key":"refinish","part_price":0,"pf":false,"labor_hours":0.5,"hf":true},{"desc":"RT front upper door frame molding - R&I (S1)","area":"right front door","part_key":"repair","part_price":0,"pf":false,"labor_hours":0.2,"hf":true},{"desc":"LT rear door shell - repair + R&I moldings, appliques, trim, handle (S1)","area":"left rear door","part_key":"repair","part_price":0,"pf":false,"labor_hours":3.7,"hf":true},{"desc":"LT rear door - refinish (S1)","area":"left rear door","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.8,"hf":true},{"desc":"LT side body panel - repair + R&I trim, rear seat (S1)","area":"left quarter panel","part_key":"repair","part_price":0,"pf":false,"labor_hours":4.2,"hf":true},{"desc":"LT quarter panel - refinish (S1)","area":"left quarter panel","part_key":"refinish","part_price":0,"pf":false,"labor_hours":1.6,"hf":true},{"desc":"LT quarter glass - R&I + adhesive (S1)","area":"left quarter glass","part_key":"other","part_price":25.0,"pf":true,"labor_hours":2.0,"hf":true},{"desc":"Rear bumper cover - overhaul + repair + R&I LT rear lamp (S1)","area":"rear bumper","part_key":"repair","part_price":0,"pf":false,"labor_hours":6.3,"hf":true},{"desc":"Rear bumper cover - refinish (S1)","area":"rear bumper","part_key":"refinish","part_price":0,"pf":false,"labor_hours":2.6,"hf":true},{"desc":"Clear coat, tint, finish sand & buff, mask (refinish ops)","area":"general","part_key":"refinish","part_price":5.0,"pf":true,"labor_hours":9.7,"hf":true},{"desc":"Pre- and post-repair scans (mechanical)","area":"general","part_key":"repair","part_price":0,"pf":false,"labor_hours":2.0,"hf":true},{"desc":"Paint/materials $950 + detail, rust coating, hazmat, flex additive $107","area":"general","part_key":"materials","part_price":1057.0,"pf":true,"labor_hours":0,"hf":false},{"desc":"Mechanical labor rate difference (2.0 hr at $95 vs $55)","area":"general","part_key":"other","part_price":80.0,"pf":true,"labor_hours":0,"hf":false}]},"loss_of_use":{"days_claimed":13,"dcf":false,"daily_rate":65.99,"drf":true}}],"tables":{"bench":{"bumper_cover":{"high":600,"range":"$300-$600 OEM","short":"RepairSnap Camry guide, undated, checked 12/3/2026","sources":[{"title":"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)","url":"https://repairsnap.ai/repair-costs/toyota-camry/","as_of":"undated page; verified live 2026-12-03","kind":"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"},{"title":"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)","url":"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/","as_of":"page updated 2024-11-28","kind":"AFTERMARKET parts floor, not an OEM price; 2 years old"}]},"headlight":{"high":700,"range":"$350-$700 OEM","short":"RepairSnap Camry guide, undated, checked 12/3/2026","sources":[{"title":"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)","url":"https://repairsnap.ai/repair-costs/toyota-camry/","as_of":"undated page; verified live 2026-12-03","kind":"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"},{"title":"CarParts.com - Camry collision parts (bumper cover $100-$250, headlights $100-$250 aftermarket)","url":"https://www.carparts.com/blog/get-back-on-the-road-in-no-time-with-toyota-camry-collision-parts/","as_of":"page updated 2024-11-28","kind":"AFTERMARKET parts floor, not an OEM price; 2 years old"}]},"adas_cal":{"high":600,"range":"$150-$600","short":"Car Repair Estimator, undated","sources":[{"title":"Car Repair Estimator - Camry body & collision prices (ADAS recalibration $150-$400)","url":"https://car-repair-estimator.com/cars/toyota-camry","as_of":"undated page; verified live 2026-12-03","kind":"ballpark US ranges, \"not a quote\""},{"title":"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)","url":"https://repairsnap.ai/repair-costs/toyota-camry/","as_of":"undated page; verified live 2026-12-03","kind":"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"}]},"fender":{"high":450,"range":"$150-$450","short":"RepairSnap Camry guide, undated, checked 12/3/2026","sources":[{"title":"RepairSnap - Toyota Camry repair cost guide (OEM bumper cover $300-$600, headlight $350-$700)","url":"https://repairsnap.ai/repair-costs/toyota-camry/","as_of":"undated page; verified live 2026-12-03","kind":"aggregator of 15 web sources (Camry 2018-2025 guide), ranges not quotes"}]},"pdr":{"high":350,"range":"$100-$350","short":"Car Repair Estimator, undated","sources":[{"title":"Car Repair Estimator - Camry body & collision prices (ADAS recalibration $150-$400)","url":"https://car-repair-estimator.com/cars/toyota-camry","as_of":"undated page; verified live 2026-12-03","kind":"ballpark US ranges, \"not a quote\""}]}},"short":{"nabr":"NABR LaborRateHero, June 2026","purco":"PurCo formula","mwl":"MWL loss-of-use chart, updated 1/13/22"},"labor_bench":86.0,"premium":["alfa romeo","land rover","mercedes-benz","mercedes","acura","audi","bmw","cadillac","genesis","infiniti","jaguar","lexus","lincoln","lucid","maserati","polestar","porsche","rivian","tesla","volvo"],"lou_sources":[{"title":"PurCo - Loss of use formula (4 labor hours = 1 day; +2 weekend days per 5; +3 admin days)","url":"https://www.purco.com/resources/lost-of-use","as_of":"undated legal explainer","kind":"loss-of-use formula (4 labor hrs = 1 day, +2 weekend days per 5, +3 admin days)"},{"title":"Matthiesen, Wickert & Lehrer - Loss of Use in All 50 States (formula & example)","url":"https://www.mwl-law.com/wp-content/uploads/2019/01/LOSS-OF-USE-CHART.pdf","as_of":"last updated 2022-01-13","kind":"law-firm 50-state loss-of-use chart, same formula"},{"title":"Auto Rental News - Collecting loss-of-use (4 labor hours : 1 day ratio)","url":"https://www.autorentalnews.com/articles/collecting-loss-of-use-without-compromising-customer-service","as_of":"published 2003-05-01","kind":"trade-press article, 4 labor hrs : 1 day ratio; 23 years old"}],"labor_sources":[{"title":"Autobody News - NABR Labor Rate Index (Body $86/hr, June 2026 national posted avg)","url":"https://www.autobodynews.com/news/labor-rate-index-national-data-shows-mechanical-labor-rates-rising-faster-than-body-refinish","as_of":"June 2026 (published July 2026)","kind":"shop-posted national average (NABR LaborRateHero), not insurer-negotiated"}]},"expected":{"v1":{"DEMO-001":{"score":35,"level":"MEDIUM","amount":853.76,"result_sha":"a0151f52089e4f63","input_sha":"f0248e757b2157da","summary":"Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.","evidence":["RT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].","LT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026]."]},"DEMO-002":{"score":43,"level":"MEDIUM","amount":665.55,"result_sha":"6f85cf6f058371c1","input_sha":"4f6cb9a428c2ef8f","summary":"Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.","evidence":["Length of rental vs documented repair cycle time: 25 days claimed, but 35.7 labor hrs supports ~16 days (hrs/4 + weekends + 3 admin). 9 excess days x $73.95 = $666 [PurCo formula; MWL loss-of-use chart, updated 1/13/22]."]},"DEMO-003":{"score":65,"level":"HIGH","amount":4687.02,"result_sha":"49d47506fa866931","input_sha":"e3634b330b1b0f68","summary":"Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 65 of 100, HIGH. 4 flags: parts priced above benchmark. About $4,687 of the $21,558 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.","evidence":["Bumper cover w/o lamp washer, w/o auto park ice white - replace (OEM) priced $1,540 vs. benchmark $300-$600 OEM (2.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].","LT Headlamp assy code JB0B - replace (OEM) priced $2,985 vs. benchmark $350-$700 OEM (4.3x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].","LKQ RT Headlamp assy code JB0B +25% - replace priced $1,875 vs. benchmark $350-$700 OEM (2.7x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].","A/M CAPA LT Fender (ALU) - replace + refinish priced $737 vs. benchmark $150-$450 (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026]."]},"DEMO-004":{"score":0,"level":"LOW","amount":0,"result_sha":"f617e14f8b3187ef","input_sha":"b8d19b2d907b4489","summary":"Claim DEMO-004, 2018 Chevrolet Malibu 1LT. Risk score 0 of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.","evidence":[]}},"v2":{"DEMO-001":{"score":35,"level":"MEDIUM","amount":853.76,"result_sha":"a0151f52089e4f63","input_sha":"f0248e757b2157da","summary":"Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.","evidence":["RT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026].","LT headlamp assy - replace (OEM, S01) priced $1,127 vs. benchmark $350-$700 OEM (1.6x the high end) [RepairSnap Camry guide, undated, checked 12/3/2026]."]},"DEMO-002":{"score":43,"level":"MEDIUM","amount":665.55,"result_sha":"6f85cf6f058371c1","input_sha":"4f6cb9a428c2ef8f","summary":"Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review.","evidence":["Length of rental vs documented repair cycle time: 25 days claimed, but 35.7 labor hrs supports ~16 days (hrs/4 + weekends + 3 admin). 9 excess days x $73.95 = $666 [PurCo formula; MWL loss-of-use chart, updated 1/13/22]."]},"DEMO-003":{"score":0,"level":"LOW","amount":0,"result_sha":"1d14cdecb0972e61","input_sha":"e3634b330b1b0f68","summary":"Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 0 of 100, LOW. No flags. 4 part lines not price-checked: there is no published price range for this vehicle class, so nothing is flagged. Recommend standard processing, with human adjuster sign-off.","evidence":[]},"DEMO-004":{"score":0,"level":"LOW","amount":0,"result_sha":"f617e14f8b3187ef","input_sha":"b8d19b2d907b4489","summary":"Claim DEMO-004, 2018 Chevrolet Malibu 1LT. Risk score 0 of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off.","evidence":[]}}},"audio":{"DEMO-001":{"src":"audio/DEMO-001.mp3","summary":"Claim DEMO-001, 2021 Toyota Corolla LE. Risk score 35 of 100, MEDIUM. 2 flags: parts priced above benchmark. About $854 of the $6,063 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review."},"DEMO-002":{"src":"audio/DEMO-002.mp3","summary":"Claim DEMO-002, 2020 Chrysler Voyager LXI. Risk score 43 of 100, MEDIUM. 1 flag: loss-of-use days exceed repair time. About $666 of the $4,817 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review."},"DEMO-003":{"src":"audio/DEMO-003.mp3","summary":"Claim DEMO-003, 2021 Volvo XC90 T5 Momentum. Risk score 65 of 100, HIGH. 4 flags: parts priced above benchmark. About $4,687 of the $21,558 claimed is in question. Each flag cites its evidence and sources. Nothing was denied. Refer to human adjuster review."},"DEMO-004":{"src":"audio/DEMO-004.mp3","summary":"Claim DEMO-004, 2018 Chevrolet Malibu 1LT. Risk score 0 of 100, LOW. No flags; amounts are within benchmarks and loss-of-use days match repair time. Recommend standard processing, with human adjuster sign-off."}}};
+const ORDER = ['DEMO-002', 'DEMO-001', 'DEMO-003', 'DEMO-004'];
+const CARDS = {
+  'DEMO-002': { what: '25 rental days billed, 35.7 repair labor hours', out: 'Insurer paid <b>$863.39</b> of the <b>$1,848.75</b> loss of use billed.', chip: ['Flag held up', 'good'], label: 'What the insurer actually did' },
+  'DEMO-001': { what: 'Supplement added two headlamps at $1,126.88 each', out: 'Insurer negotiated the bill down <b>$1,100.60</b>.', chip: ['Flag held up', 'good'], label: 'What the insurer actually did' },
+  'DEMO-003': { what: 'Four part lines above a Toyota Camry price range', out: 'Insurer paid the <b>$22,471.08</b> bill in full.', chip: ['False alarm, fixed', 'fix'], label: 'What the insurer actually did' },
+  'DEMO-004': { what: 'Clean control: 13 rental days, 50-hour repair', out: 'Nothing to flag.', chip: ['Stays quiet', ''], label: 'What is on file' }
+};
+const RULE = { price_above_benchmark: 'Part price above the published range', loss_of_use_exceeds_repair_time: 'Rental days exceed repair time', pre_existing_damage: 'Damage already on the pickup sheet', duplicate_line_item: 'Duplicate line', unrelated_item: 'Line outside the damaged area', labor_rate_above_benchmark: 'Labor rate above the published rate' };
+const S = { cid: 'DEMO-002', v: 2, runs: 0, live: null, ok: null, ms: 0, when: '', err: '' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const money = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const C = id => D.claims.find(c => c.claim_id === id);
+
+async function sha16(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+
+async function runAll() {
+  const t0 = performance.now(), live = {}; let ok = true;
+  try {
+    for (const v of [1, 2]) for (const c of D.claims) {
+      const r = Engine.audit(c, v, D.tables), e = D.expected['v' + v][c.claim_id];
+      r.result_sha = await sha16(r.core); r.input_sha = await sha16(c.raw_packet);
+      r.match = r.result_sha === e.result_sha && r.input_sha === e.input_sha && r.score === e.score;
+      ok = ok && r.match; live['v' + v + c.claim_id] = r;
+    }
+    S.live = live; S.ok = ok; S.err = '';
+  } catch (err) { S.live = null; S.ok = null; S.err = String((err && err.message) || err); }
+  S.runs++; S.ms = performance.now() - t0; S.when = new Date().toLocaleTimeString();
+  render();
+}
+
+function get(v, cid) {
+  if (S.live) return S.live['v' + v + cid];
+  const e = D.expected['v' + v][cid];
+  return { score: e.score, level: e.level, amount: e.amount, billed: null, summary: e.summary, result_sha: e.result_sha, input_sha: e.input_sha, flags: [], notChecked: [], spans: [], match: null,
+    action: e.score ? 'Refer to human adjuster review.' : 'Standard processing - human sign-off.' };
+}
+
+const link = s => (s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) + (s.as_of ? ` <span class="chip">as of ${esc(s.as_of)}</span>` : '');
+function srcList(f) {
+  const T = D.tables;
+  if (f.src === 'lou') return T.lou_sources;
+  if (f.src === 'labor') return T.labor_sources;
+  if (T.bench[f.src]) return T.bench[f.src].sources;
+  return [{ title: 'Claim packet: inspection sheet against the estimate' }];
+}
+function verdict(cid, v) {
+  if (cid === 'DEMO-003') return v === 1 ? ['False alarm', 'bad'] : ['Correctly quiet', 'good'];
+  if (cid === 'DEMO-004') return ['Stays quiet', ''];
+  return ['Flag held up', 'good'];
+}
+
+function renderRows() {
+  $('rows').innerHTML = ORDER.map(cid => {
+    const c = C(cid), b = get(1, cid), a = get(2, cid), k = CARDS[cid];
+    return `<button class="row" type="button" data-cid="${cid}" aria-pressed="${S.cid === cid}">
+      <span class="rmain"><span class="rname">#${cid.slice(-3)} · ${esc(c.vehicle)}</span><span class="rwhat">${esc(k.what)}</span><span class="rout">${k.out}</span></span>
+      <span class="rscore"><span class="ba"><span class="${b.level}">${b.score}</span><span class="arr">→</span><span class="${a.level}">${a.score}</span></span><span class="chip ${k.chip[1]}">${k.chip[0]}</span></span>
+    </button>`;
+  }).join('');
+  let st;
+  if (!S.runs) st = 'Running the audits on this device…';
+  else if (S.err) st = `<b class="bad">Could not run on this device (${esc(S.err)}).</b> Showing the saved scores from the Python engine.`;
+  else if (S.ok) {
+    const same = ORDER.filter(cid => get(1, cid).result_sha === get(2, cid).result_sha).length;
+    st = `<b>Run ${S.runs} at ${esc(S.when)}.</b> 8 audits on this device in ${S.ms.toFixed(0)} ms. <b>All 8 result hashes match the Python engine.</b> ${same} of the 4 claims have the same hash before and after the fix.`;
+  } else st = `<b class="bad">Run ${S.runs}: a result hash does not match the Python engine.</b>`;
+  $('status').innerHTML = st;
+}
+
+function renderDetail() {
+  if (!S.runs) { $('detail').innerHTML = ''; return; }
+  const c = C(S.cid), r = get(S.v, S.cid), k = CARDS[S.cid], vd = verdict(S.cid, S.v), n = r.flags.length;
+  let h = `<div class="seg" role="group" aria-label="Rules version">
+    <button type="button" data-v="1" aria-pressed="${S.v === 1}">Before · rules v1</button>
+    <button type="button" data-v="2" aria-pressed="${S.v === 2}">After · rules v2</button></div>`;
+  h += `<div class="card"><div class="muted">#${S.cid.slice(-3)} · ${esc(c.vehicle)} · estimate by ${esc(c.shop)}</div>
+    <div class="score ${r.level}">${r.score}<small>/100 ${r.level}</small></div>
+    <div>${n} flag${n === 1 ? '' : 's'}${r.billed != null ? ` · ${money(r.amount)} in question of ${money(r.billed)} claimed, before tax` : ''}</div>`;
+  h += `<div class="outcome"><div class="oh"><span class="muted">${esc(k.label)}</span><span class="chip ${vd[1]}">${vd[0]}</span></div><div>${esc(c.real_outcome)}</div></div>`;
+  r.flags.forEach(f => {
+    h += `<div class="flag"><div class="fh">${esc(RULE[f.rule] || f.rule)} · +${f.severity} · ${money(f.amount)}</div><div>${esc(f.evidence)}</div><div class="muted">Sources: ${srcList(f).map(link).join(' · ')}</div></div>`;
+  });
+  if (r.notChecked.length) {
+    h += `<div class="note"><div class="fh">${r.notChecked.length} part lines not price-checked</div><div>There is no published price range for this class of car, so nothing is flagged. The adjuster sees the lines and decides.</div><div class="muted">${r.notChecked.map(x => esc(x.item) + ' (' + money(x.part_price) + ')').join(' · ')}</div></div>`;
+  }
+  h += `<div class="action ${n ? '' : 'ok'}">${esc(r.action)}</div></div>`;
+
+  const kb = knob(c);
+  if (kb && S.live) {
+    h += `<div class="card"><h2>Try it: change one number</h2><div class="wi"><label for="wi">${esc(kb.label)}</label><input id="wi" type="number" inputmode="decimal" min="0" step="${kb.step}" value="${kb.orig}"><button class="btn alt" type="button" id="wireset">Reset</button></div><div class="muted" id="wiout">Same number as the real claim: score ${r.score}, result ${esc(r.result_sha)}.</div></div>`;
+  }
+
+  const au = D.audio[S.cid];
+  h += `<div class="card"><h2>Adjuster summary</h2><div>${esc(r.summary)}</div>` +
+    (au && au.summary === r.summary ? `<audio controls preload="none" src="${esc(au.src)}"></audio><div class="muted">Voice: ElevenLabs, recorded from this exact text.</div>`
+      : `<button class="btn alt" type="button" id="speak">Read it aloud (device voice)</button>`) + `</div>`;
+
+  h += `<div class="card"><h2>Same input, same answer</h2><div class="hash">input ${esc(r.input_sha)} → result ${esc(r.result_sha)}</div><div class="muted">` +
+    (S.live ? (r.match ? 'Computed on this device just now. It matches the Python engine byte for byte.' : 'This does not match the Python engine.') : 'Saved result from the Python engine.') +
+    ' Scoring is plain code: no model call, no randomness, no clock.</div></div>';
+
+  if (r.spans.length) {
+    h += `<div class="card"><h2>Run trace (this device)</h2>` + r.spans.map((s, i) =>
+      `<div class="span"><span class="t">${i + 1}. ${esc(s.name)}</span> <span class="chip">${s.ms.toFixed(2)} ms</span><details><summary class="muted">in / out</summary><pre>IN: ${esc(typeof s.inp === 'string' ? s.inp : JSON.stringify(s.inp))}\n\nOUT: ${esc(typeof s.out === 'string' ? s.out : JSON.stringify(s.out, null, 1))}</pre></details></div>`).join('') + `</div>`;
+  }
+
+  const used = []; r.flags.forEach(f => srcList(f).forEach(s => { if (s.url && !used.some(u => u.url === s.url)) used.push(s); }));
+  h += `<div class="card"><details><summary>Where the numbers come from</summary>
+    <p class="muted">Thresholds are fixed in code: the high end of a published range × 1.5, the posted body labor rate × 1.35, and the loss-of-use formula × 1.25. The part price ranges come from Toyota Camry guides. Rules v1 applied them to every car. Rules v2 applies them to mainstream makes only and does not price-check other makes.</p>` +
+    (used.length ? used.map(s => `<p class="muted">• <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>. As of ${esc(s.as_of)}; ${esc(s.kind)}.</p>`).join('') : '<p class="muted">No outside source was needed for this result.</p>') +
+    `</details></div>`;
+  h += `<div class="card"><details><summary>Claim packet</summary><pre>${esc(c.raw_packet)}</pre></details></div>`;
+  $('detail').innerHTML = h;
+}
+
+// One editable number per claim, so anyone can see the scoring respond.
+function knob(c) {
+  if (c.loss_of_use.daily_rate > 0) return { label: 'Rental days billed', orig: c.loss_of_use.days_claimed, step: 1, apply: (x, v) => { x.loss_of_use.days_claimed = v; } };
+  const T = D.tables.bench, items = c.estimate.line_items; let best = -1;
+  items.forEach((li, i) => { if (T[li.part_key] && (best < 0 || li.part_price > items[best].part_price)) best = i; });
+  if (best < 0) return null;
+  return { label: 'Price of: ' + items[best].desc, orig: items[best].part_price, step: 'any', apply: (x, v) => { x.estimate.line_items[best].part_price = v; } };
+}
+async function whatIf() {
+  const c = C(S.cid), kb = knob(c), el = $('wi'), out = $('wiout');
+  if (!kb || !el || !out || !S.live) return;
+  const v = Number(el.value);
+  if (el.value === '' || !isFinite(v) || v < 0) { out.textContent = 'Enter a number.'; return; }
+  const x = JSON.parse(JSON.stringify(c)); kb.apply(x, v);
+  const base = get(S.v, S.cid), r2 = Engine.audit(x, S.v, D.tables), h2 = await sha16(r2.core);
+  const cur = $('wi'), o = $('wiout');
+  if (!cur || !o || Number(cur.value) !== v) return;
+  o.innerHTML = h2 === base.result_sha
+    ? `Same number as the real claim: score ${base.score}, result ${esc(base.result_sha)}.`
+    : `<b class="${r2.level}">Score ${r2.score} ${r2.level}</b> (was ${base.score}) · ${r2.flags.length} flag${r2.flags.length === 1 ? '' : 's'} · ${money(r2.amount)} in question · result ${esc(h2)} <span class="chip">changed</span>`;
+}
+
+function render() { renderRows(); renderDetail(); }
+
+document.addEventListener('click', e => {
+  const row = e.target.closest('.row');
+  if (row) {
+    S.cid = row.dataset.cid; render();
+    const smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    $('detail').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    return;
+  }
+  const seg = e.target.closest('.seg button');
+  if (seg) { S.v = Number(seg.dataset.v); render(); return; }
+  if (e.target.id === 'rerun') { runAll(); return; }
+  if (e.target.id === 'wireset') { const kb = knob(C(S.cid)), el = $('wi'); if (kb && el) { el.value = kb.orig; whatIf(); } return; }
+  if (e.target.id === 'speak') {
+    try { const u = new SpeechSynthesisUtterance(get(S.v, S.cid).summary); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) {}
+  }
+});
+
+document.addEventListener('input', e => { if (e.target.id === 'wi') whatIf(); });
+
+render();
+runAll();
+</script>
